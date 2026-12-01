@@ -1,0 +1,91 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import type { Project, ProjectImage } from '../data/cv';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+
+const description = lang === 'es' ? project.description.es : project.description.en;
+const images = project.images ?? [];
+
+const altFor = (image: ProjectImage) => (lang === 'es' ? image.alt.es : image.alt.en);
+
+const labelFor = (index: number) => {
+  if (images.length < 2) {
+    return lang === 'es' ? `Ampliar imagen de ${project.name}` : `Enlarge image: ${project.name}`;
+  }
+  return lang === 'es'
+    ? `Ampliar imagen ${index + 1} de ${images.length} de ${project.name}`
+    : `Enlarge image ${index + 1} of ${images.length}: ${project.name}`;
+};
+---
+
+<article
+  class:list={[
+    'project',
+    project.featured && 'project--featured',
+    images.length > 0 && 'project--media',
+  ]}
+>
+  <div class="project__body">
+    <p class="project__meta">{project.client}, {project.year}</p>
+    <h3 class="project__title">
+      {project.url ? (
+        <a href={project.url} target="_blank" rel="noopener noreferrer">
+          {project.name}
+          <Icon name="externalLink" size={15} />
+          <span class="visually-hidden"> {t('a11y.newTab')}</span>
+        </a>
+      ) : (
+        project.name
+      )}
+    </h3>
+    <p class="project__desc">{description}</p>
+    <ul class="tech" role="list">
+      {project.stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+  </div>
+
+  {images.length > 0 && (
+    <div class="project__media">
+      <div class="project__gallery">
+        {images.map((image, index) => (
+          <button
+            type="button"
+            class="project__media-btn"
+            data-lightbox-group={project.id}
+            data-lightbox-src={image.src}
+            data-lightbox-alt={altFor(image)}
+            data-lightbox-caption={`${project.name} — ${project.client}`}
+            aria-label={labelFor(index)}
+          >
+            <img
+              src={image.src}
+              alt={altFor(image)}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="project__zoom" aria-hidden="true">
+              <Icon name="maximize" size={16} />
+            </span>
+          </button>
+        ))}
+      </div>
+      {images.length > 1 && (
+        <span class="project__count">
+          <Icon name="layers" size={13} />
+          {lang === 'es' ? `${images.length} imágenes` : `${images.length} images`}
+        </span>
+      )}
+    </div>
+  )}
+</article>

@@ -1,0 +1,46 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile } from '../data/cv';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const location = lang === 'es' ? profile.location.es : profile.location.en;
+const about = lang === 'es' ? profile.about.es : profile.about.en;
+const quote = lang === 'es' ? profile.quote.es : profile.quote.en;
+
+const facts = [
+  { icon: 'mapPin', label: t('about.fact.location'), value: location },
+  { icon: 'briefcase', label: t('about.fact.experience'), value: t('about.fact.experience.value') },
+  { icon: 'layers', label: t('about.fact.focus'), value: t('about.fact.focus.value') },
+  { icon: 'globe', label: t('about.fact.availability'), value: t('about.fact.availability.value') },
+];
+---
+
+<Section id="about" title={t('about.title')} lead={t('about.lead')}>
+  <div class="about">
+    <div class="about__text">
+      <p set:html={about} />
+      <blockquote class="pullquote">
+        <p>“{quote}”</p>
+        <footer>— {profile.quoteAuthor}</footer>
+      </blockquote>
+    </div>
+
+    <dl class="facts">
+      {facts.map((fact) => (
+        <div class="fact">
+          <dt><Icon name={fact.icon} size={15} /> {fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Section>

@@ -1,0 +1,45 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile, socials } from '../data/cv';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <div class="site-footer__copy">
+      <p>© {year} <strong>{profile.name}</strong>. {t('footer.rights')}</p>
+      <span>{t('footer.built')}</span>
+    </div>
+
+    <div class="site-footer__actions">
+      <ul class="socials" role="list">
+        {socials.map((social) => (
+          <li>
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              title={social.label}
+            >
+              <Icon name={social.id} size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a class="back-top" href="#top">
+        {t('footer.backToTop')} <Icon name="arrowUp" size={16} />
+      </a>
+    </div>
+  </div>
+</footer>

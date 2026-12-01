@@ -1,0 +1,57 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile, socials } from '../data/cv';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const location = lang === 'es' ? profile.location.es : profile.location.en;
+const linkedin = socials.find((s) => s.id === 'linkedin')?.url ?? '#';
+const github = socials.find((s) => s.id === 'github')?.url ?? '#';
+
+const contacts = [
+  { label: t('contact.phone'), value: profile.phoneDisplay, href: `tel:${profile.phoneHref}`, external: false },
+  { label: t('contact.linkedin'), value: 'in/adrian-romero', href: linkedin, external: true },
+  { label: 'GitHub', value: 'ByFaySor', href: github, external: true },
+  { label: t('contact.location'), value: location, href: null, external: false },
+];
+---
+
+<Section id="contact" title={t('contact.title')} lead={t('contact.lead')}>
+  <div class="contact">
+    <p class="contact__status">
+      <span class="dot" aria-hidden="true"></span>
+      {t('hero.status')}
+    </p>
+
+    <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+
+    <ul class="contact__list" role="list">
+      {contacts.map((contact) => (
+        <li class="contact__item">
+          <span class="contact__label">{contact.label}</span>
+          <span class="contact__value">
+            {contact.href ? (
+              <a
+                href={contact.href}
+                target={contact.external ? '_blank' : undefined}
+                rel={contact.external ? 'noopener noreferrer' : undefined}
+              >
+                {contact.value}
+                {contact.external && <span class="visually-hidden"> {t('a11y.newTab')}</span>}
+              </a>
+            ) : (
+              contact.value
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

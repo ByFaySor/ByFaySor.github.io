@@ -1,0 +1,91 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile } from '../data/cv';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { id: 'about', label: t('nav.about') },
+  { id: 'experience', label: t('nav.experience') },
+  { id: 'projects', label: t('nav.projects') },
+  { id: 'skills', label: t('nav.skills') },
+  { id: 'education', label: t('nav.education') },
+  { id: 'contact', label: t('nav.contact') },
+];
+
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const otherHref = other === 'es' ? '/' : '/en/';
+---
+
+<header class="site-header">
+  <nav class="container nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+    <a class="brand" href={lang === 'es' ? '/' : '/en/'} aria-label={profile.name}>
+      <span class="brand__mark" aria-hidden="true">ar</span>
+      <span class="brand__text">
+        <span class="brand__name">Adrian Romero</span>
+        <span class="brand__meta">FaySor / Full Stack</span>
+      </span>
+    </a>
+
+    <ul class="nav__links" id="primary-nav" data-open="false">
+      {links.map((link) => (
+        <li><a href={`#${link.id}`}>{link.label}</a></li>
+      ))}
+    </ul>
+
+    <div class="nav__actions">
+      <div class="lang-switch" role="group" aria-label={t('lang.switch')}>
+        <a
+          href="/"
+          hreflang="es"
+          lang="es"
+          aria-label="Español"
+          aria-current={lang === 'es' ? 'page' : undefined}
+        >
+          ES
+        </a>
+        <a
+          href={otherHref}
+          hreflang="en"
+          lang="en"
+          aria-label="English"
+          aria-current={lang === 'en' ? 'page' : undefined}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        class="icon-btn"
+        type="button"
+        data-theme-toggle
+        aria-label={t('toggle.theme')}
+        aria-pressed="false"
+      >
+        <Icon name="sun" size={18} class="icon-sun" />
+        <Icon name="moon" size={18} class="icon-moon" />
+      </button>
+
+      <button
+        class="icon-btn nav__toggle"
+        type="button"
+        data-menu-toggle
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label={t('nav.menu')}
+        data-label-open={t('nav.menu')}
+        data-label-close={t('nav.close')}
+      >
+        <Icon name="menu" size={20} class="icon-menu" />
+        <Icon name="close" size={20} class="icon-close" />
+      </button>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,24 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { projects } from '../data/cv';
+import Section from './Section.astro';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section
+  id="projects"
+  title={t('projects.title')}
+  lead={t('projects.lead')}
+>
+  <div class="projects">
+    {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+  </div>
+</Section>

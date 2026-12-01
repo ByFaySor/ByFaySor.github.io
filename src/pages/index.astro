@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Portfolio from '../components/Portfolio.astro';
+import { useTranslations } from '../i18n/utils';
+
+const t = useTranslations('es');
+const title = t('meta.title');
+const description = t('meta.description');
+---
+
+<BaseLayout lang="es" title={title} description={description}>
+  <Portfolio lang="es" />
+</BaseLayout>

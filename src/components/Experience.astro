@@ -1,0 +1,25 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { experience } from '../data/cv';
+import Section from './Section.astro';
+import ExperienceItem from './ExperienceItem.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section
+  id="experience"
+  title={t('experience.title')}
+  lead={t('experience.lead')}
+  muted
+>
+  <ol class="timeline" role="list">
+    {experience.map((item) => <ExperienceItem item={item} lang={lang} />)}
+  </ol>
+</Section>

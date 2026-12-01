@@ -1,0 +1,111 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile } from '../data/cv';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const title = lang === 'es' ? profile.title.es : profile.title.en;
+const location = lang === 'es' ? profile.location.es : profile.location.en;
+const summary = t('hero.summary');
+const figureRole = lang === 'es' ? 'Ingeniero de software' : 'Software engineer';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__intro">
+      <p class="hero__status">
+        <span class="dot" aria-hidden="true"></span>
+        {t('hero.status')}
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line">Adrian</span>
+        <span class="hero__line hero__line--indent">Romero</span>
+      </h1>
+
+      <p class="hero__role">{title}</p>
+      <p class="hero__headline">{summary}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={`mailto:${profile.email}`}>
+          <Icon name="mail" size={18} /> {t('action.contact')}
+        </a>
+        <a class="btn btn--ghost" href="#projects">
+          <Icon name="code" size={18} /> {t('action.viewProjects')}
+        </a>
+        <button class="btn btn--quiet" type="button" data-print>
+          <Icon name="printer" size={18} /> {t('action.print')}
+        </button>
+      </div>
+
+      <ul class="hero__meta">
+        <li><Icon name="mapPin" size={16} /> {location}</li>
+        <li><Icon name="briefcase" size={16} /> {t('about.fact.experience.value')}</li>
+        <li><Icon name="globe" size={16} /> faysor.com</li>
+      </ul>
+    </div>
+
+    <figure class="hero__figure">
+      <div class="hero__photo">
+        <img
+          src={profile.photo}
+          alt={lang === 'es' ? 'Retrato profesional de Adrian Romero' : 'Professional portrait of Adrian Romero'}
+          width="1080"
+          height="718"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="hero__caption">
+        <span>{profile.name}</span>
+        <span>{figureRole}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) return;
+
+    var figure = document.querySelector('.hero__figure');
+    var contact = document.querySelector('.hero__actions .btn--primary');
+    if (!figure) return;
+
+    function drawAttention() {
+      if (!contact) return;
+      contact.classList.add('is-attention');
+      contact.addEventListener(
+        'animationend',
+        function () {
+          contact.classList.remove('is-attention');
+        },
+        { once: true }
+      );
+    }
+
+    function revealPhoto() {
+      figure.classList.add('is-demo-hover');
+      window.setTimeout(function () {
+        figure.classList.remove('is-demo-hover');
+        window.setTimeout(drawAttention, 800);
+      }, 2200);
+    }
+
+    function start() {
+      window.setTimeout(revealPhoto, 900);
+    }
+
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  })();
+</script>

@@ -1,0 +1,37 @@
+---
+import type { Lang } from '../i18n/ui';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import Education from './Education.astro';
+import Recommendations from './Recommendations.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import Lightbox from './Lightbox.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<span id="top"></span>
+<Nav lang={lang} />
+
+<main id="main">
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Experience lang={lang} />
+  <Projects lang={lang} />
+  <Skills lang={lang} />
+  <Education lang={lang} />
+  <Recommendations lang={lang} />
+  <Contact lang={lang} />
+</main>
+
+<Footer lang={lang} />
+<Lightbox lang={lang} />

@@ -1,0 +1,26 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+  muted?: boolean;
+}
+
+const { id, title, lead, muted = false } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['section', muted && 'section--muted']}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="container section__grid">
+    <header class="section__head">
+      <h2 class="section__title" id={`${id}-title`}>{title}</h2>
+      {lead && <p class="section__lead">{lead}</p>}
+    </header>
+    <div class="section__body">
+      <slot />
+    </div>
+  </div>
+</section>

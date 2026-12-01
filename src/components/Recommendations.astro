@@ -1,0 +1,43 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { recommendations } from '../data/cv';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section
+  id="recommendations"
+  title={t('recommendations.title')}
+  muted
+>
+  <div class="recommendations">
+    {recommendations.map((rec) => (
+      <figure class="testimonial">
+        <blockquote>
+          <p>{lang === 'es' ? rec.text.es : rec.text.en}</p>
+        </blockquote>
+        <figcaption>
+          <span class="testimonial__avatar" aria-hidden="true">{rec.name.charAt(0)}</span>
+          <span>
+            <a
+              class="testimonial__name"
+              href={rec.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {rec.name}<span class="visually-hidden"> {t('a11y.newTab')}</span>
+            </a>
+            <span class="testimonial__role">{lang === 'es' ? rec.role.es : rec.role.en}</span>
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</Section>

@@ -1,0 +1,185 @@
+---
+import type { Lang } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dialogLabel = lang === 'es' ? 'Imagen ampliada del proyecto' : 'Enlarged project image';
+const closeLabel = lang === 'es' ? 'Cerrar imagen ampliada' : 'Close enlarged image';
+const prevLabel = lang === 'es' ? 'Imagen anterior' : 'Previous image';
+const nextLabel = lang === 'es' ? 'Imagen siguiente' : 'Next image';
+---
+
+<dialog
+  class="lightbox"
+  data-lightbox
+  aria-label={dialogLabel}
+  aria-describedby="lightbox-caption"
+>
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label={closeLabel}>
+    <Icon name="close" size={20} />
+  </button>
+  <button
+    type="button"
+    class="lightbox__nav lightbox__nav--prev"
+    data-lightbox-prev
+    aria-label={prevLabel}
+  >
+    <Icon name="chevronLeft" size={22} />
+  </button>
+  <button
+    type="button"
+    class="lightbox__nav lightbox__nav--next"
+    data-lightbox-next
+    aria-label={nextLabel}
+  >
+    <Icon name="chevronRight" size={22} />
+  </button>
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" data-lightbox-img alt="" decoding="async" />
+    <figcaption
+      class="lightbox__caption"
+      id="lightbox-caption"
+      data-lightbox-caption
+      aria-live="polite"
+    ></figcaption>
+  </figure>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.querySelector('[data-lightbox]');
+    if (!dialog) return;
+
+    var img = dialog.querySelector('[data-lightbox-img]');
+    var caption = dialog.querySelector('[data-lightbox-caption]');
+    var triggers = [];
+    var index = 0;
+    var lastTrigger = null;
+
+    function render() {
+      var trigger = triggers[index];
+      if (!trigger) return;
+      img.src = trigger.getAttribute('data-lightbox-src');
+      img.alt = trigger.getAttribute('data-lightbox-alt') || '';
+      var text = trigger.getAttribute('data-lightbox-caption') || '';
+      if (triggers.length > 1) {
+        text += ' (' + (index + 1) + '/' + triggers.length + ')';
+      }
+      caption.textContent = text;
+      caption.hidden = !text;
+      dialog.classList.toggle('lightbox--single', triggers.length < 2);
+    }
+
+    function open(trigger) {
+      var group = trigger.getAttribute('data-lightbox-group');
+      if (group) {
+        var selector =
+          '[data-lightbox-src][data-lightbox-group="' + (window.CSS ? CSS.escape(group) : group) + '"]';
+        triggers = Array.prototype.slice.call(document.querySelectorAll(selector));
+      } else {
+        triggers = [trigger];
+      }
+      if (triggers.length === 0) triggers = [trigger];
+      index = triggers.indexOf(trigger);
+      if (index < 0) index = 0;
+      lastTrigger = trigger;
+      render();
+      document.documentElement.classList.add('is-lightbox-open');
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+
+    function step(delta) {
+      if (triggers.length < 2) return;
+      index = (index + delta + triggers.length) % triggers.length;
+      lastTrigger = triggers[index];
+      render();
+    }
+
+    function close() {
+      if (typeof dialog.close === 'function' && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+        document.documentElement.classList.remove('is-lightbox-open');
+        if (lastTrigger) {
+          var focusTarget = lastTrigger;
+          lastTrigger = null;
+          focusTarget.focus();
+        }
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+
+      var trigger = target.closest('[data-lightbox-src]');
+      if (trigger) {
+        event.preventDefault();
+        open(trigger);
+        return;
+      }
+
+      if (target.closest('[data-lightbox-prev]')) {
+        step(-1);
+        return;
+      }
+      if (target.closest('[data-lightbox-next]')) {
+        step(1);
+        return;
+      }
+
+      if (target.closest('[data-lightbox-close]') || target === dialog) {
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      }
+    });
+
+    var touchStartX = null;
+    dialog.addEventListener(
+      'touchstart',
+      function (event) {
+        if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    dialog.addEventListener(
+      'touchend',
+      function (event) {
+        if (touchStartX === null) return;
+        var dx = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) < 40) return;
+        step(dx < 0 ? 1 : -1);
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener('close', function () {
+      document.documentElement.classList.remove('is-lightbox-open');
+      if (lastTrigger) {
+        var focusTarget = lastTrigger;
+        lastTrigger = null;
+        focusTarget.focus();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,73 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { education, certifications } from '../data/cv';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section
+  id="education"
+  title={t('education.title')}
+  lead={t('education.lead')}
+>
+  <div class="education">
+    <section class="edu" aria-labelledby="education-academic">
+      <header class="edu__head">
+        <Icon name="graduationCap" size={18} />
+        <h3 id="education-academic">{lang === 'es' ? 'Formación académica' : 'Academic background'}</h3>
+      </header>
+
+      <ul class="stack-list" role="list">
+        {education.map((item) => (
+          <li class="edu__item">
+            <span class="edu__period">{item.period}</span>
+            <h4>{lang === 'es' ? item.degree.es : item.degree.en}</h4>
+            <p>
+              {
+                item.institutionUrl ? (
+                  <a href={item.institutionUrl} target="_blank" rel="noopener noreferrer">
+                    {item.institution}<span class="visually-hidden"> {t('a11y.newTab')}</span>
+                  </a>
+                ) : (
+                  item.institution
+                )
+              }
+              <span class="edu__loc">{lang === 'es' ? item.location.es : item.location.en}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="edu" aria-labelledby="education-certs">
+      <header class="edu__head">
+        <Icon name="award" size={18} />
+        <h3 id="education-certs">{t('education.credentials')}</h3>
+      </header>
+
+      <ul class="stack-list" role="list">
+        {certifications.map((cert) => (
+          <li class="cert">
+            <span class="cert__period">{cert.date}</span>
+            <h4>
+              <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+                {lang === 'es' ? cert.name.es : cert.name.en}
+                <Icon name="externalLink" size={13} />
+                <span class="visually-hidden"> {t('a11y.newTab')}</span>
+              </a>
+            </h4>
+            <p>{cert.issuer}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Section>

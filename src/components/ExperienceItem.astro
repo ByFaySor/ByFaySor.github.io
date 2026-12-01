@@ -1,0 +1,54 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import type { Experience } from '../data/cv';
+import Icon from './Icon.astro';
+
+interface Props {
+  item: Experience;
+  lang: Lang;
+}
+
+const { item, lang } = Astro.props;
+const t = useTranslations(lang);
+const role = lang === 'es' ? item.role.es : item.role.en;
+const location = lang === 'es' ? item.location.es : item.location.en;
+const period = lang === 'es' ? item.period.es : item.period.en;
+const summary = lang === 'es' ? item.summary.es : item.summary.en;
+---
+
+<li class:list={['tl-item', item.current && 'tl-item--current']}>
+  <div class="tl-date">
+    <span>{period}</span>
+    {item.current && <span class="tl-now">{t('experience.current')}</span>}
+  </div>
+
+  <div class="tl-body">
+    <h3 class="tl-role">{role}</h3>
+    <p class="tl-org">
+      {item.orgUrl ? (
+        <a href={item.orgUrl} target="_blank" rel="noopener noreferrer">
+          {item.org}<span class="visually-hidden"> {t('a11y.newTab')}</span>
+        </a>
+      ) : (
+        item.org
+      )}
+    </p>
+
+    <p class="tl-loc">
+      <Icon name="mapPin" size={14} /> {location}
+    </p>
+
+    <p class="tl-desc">{summary}</p>
+
+    <ul class="tl-list" role="list">
+      {item.highlights.map((h) => (
+        <li set:html={lang === 'es' ? h.es : h.en} />
+      ))}
+    </ul>
+
+    <ul class="tech" role="list">
+      {item.stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+  </div>
+</li>

@@ -1,0 +1,7 @@
+# https://faysor.com — Portafolio y CV de Adrian Romero (FaySor)
+
+User-agent: *
+Allow: /
+
+# Sitemap generado por @astrojs/sitemap
+Sitemap: https://faysor.com/sitemap-index.xml

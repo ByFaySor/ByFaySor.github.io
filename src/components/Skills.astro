@@ -1,0 +1,33 @@
+---
+import { type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { skillGroups } from '../data/cv';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section
+  id="skills"
+  title={t('skills.title')}
+  lead={t('skills.lead')}
+  muted
+>
+  <dl class="skills">
+    {skillGroups.map((group) => (
+      <div class="skill">
+        <dt>
+          <Icon name={group.icon} size={18} />
+          <span>{lang === 'es' ? group.title.es : group.title.en}</span>
+        </dt>
+        <dd>{group.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>

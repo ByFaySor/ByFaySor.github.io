@@ -1,0 +1,266 @@
+---
+import '../styles/global.css';
+import { htmlLang, type Lang } from '../i18n/ui';
+import { profile, knowsAbout, socials, experience, education } from '../data/cv';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+
+const site = Astro.site ?? new URL('https://faysor.com');
+const canonical = new URL(Astro.url.pathname, site);
+const esUrl = new URL('/', site);
+const enUrl = new URL('/en/', site);
+const photoUrl = new URL(profile.photo, site);
+
+const pageTitle = title ?? 'Adrian Romero — Software Engineer & Full Stack Developer';
+const pageDescription =
+  description ??
+  'Portafolio y currículum de Adrian Romero (FaySor), Software Engineer y Full Stack Developer con más de 9 años de experiencia.';
+
+// Identificadores estables para conectar las entidades de schema.org.
+const personId = new URL('/#person', site).href;
+const websiteId = new URL('/#website', site).href;
+const webpageId = `${canonical.href}#webpage`;
+
+// Datos estructurados (schema.org) para buscadores y agentes de IA.
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': personId,
+  name: profile.name,
+  alternateName: profile.alias,
+  url: esUrl.href,
+  image: photoUrl.href,
+  jobTitle: lang === 'es' ? profile.title.es : profile.title.en,
+  description: lang === 'es' ? profile.headline.es : profile.headline.en,
+  email: `mailto:${profile.email}`,
+  telephone: `+${profile.phoneHref.replace(/^\+/, '')}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Maturín',
+    addressRegion: 'Monagas',
+    addressCountry: 'VE',
+  },
+  nationality: { '@type': 'Country', name: 'Venezuela' },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: education[0].institution,
+    url: education[0].institutionUrl,
+  },
+  knowsAbout,
+  knowsLanguage: ['es-VE', 'en-US'],
+  sameAs: socials.map((s) => s.url),
+  hasOccupation: experience.map((e) => ({
+    '@type': 'Occupation',
+    name: e.role[lang] ?? e.role.es,
+    occupationLocation: { '@type': 'Place', name: e.location[lang] ?? e.location.es },
+  })),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: `${profile.name} — ${profile.alias}`,
+  alternateName: 'faysor.com',
+  url: esUrl.href,
+  inLanguage: ['es-VE', 'en-US'],
+  publisher: { '@id': personId },
+};
+
+const webpageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': webpageId,
+  url: canonical.href,
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: htmlLang[lang],
+  isPartOf: { '@id': websiteId },
+  about: { '@id': personId },
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    url: photoUrl.href,
+    width: 1080,
+    height: 718,
+    caption: lang === 'es' ? 'Retrato de Adrian Romero' : 'Portrait of Adrian Romero',
+  },
+};
+
+const schema = JSON.stringify([personSchema, websiteSchema, webpageSchema]);
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Astro" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f3f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1210" media="(prefers-color-scheme: dark)" />
+
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+
+    <link rel="alternate" hreflang="es" href={esUrl.href} />
+    <link rel="alternate" hreflang="en" href={enUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={esUrl.href} />
+
+    <link rel="preload" as="image" href={photoUrl.href} fetchpriority="high" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="faysor.com" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={photoUrl.href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="718" />
+    <meta property="og:image:alt" content={lang === 'es' ? 'Retrato de Adrian Romero' : 'Portrait of Adrian Romero'} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_VE' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_VE'} />
+    <meta property="profile:first_name" content="Adrian" />
+    <meta property="profile:last_name" content="Romero" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={photoUrl.href} />
+    <meta name="twitter:image:alt" content={lang === 'es' ? 'Retrato de Adrian Romero' : 'Portrait of Adrian Romero'} />
+
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json" set:html={schema} />
+
+    <!-- Tema: se aplica antes del primer pintado para evitar destellos -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <slot />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function isDark() {
+          var theme = root.getAttribute('data-theme');
+          if (theme === 'dark') return true;
+          if (theme === 'light') return false;
+          return media.matches;
+        }
+
+        function syncThemeButton() {
+          var dark = isDark();
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(dark));
+          });
+        }
+
+        function toggleTheme() {
+          var next = isDark() ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          syncThemeButton();
+        }
+
+        function menuList() {
+          return document.getElementById('primary-nav');
+        }
+
+        function menuButton() {
+          return document.querySelector('[data-menu-toggle]');
+        }
+
+        function setMenu(open) {
+          var list = menuList();
+          var btn = menuButton();
+          if (!list || !btn) return;
+          list.setAttribute('data-open', String(open));
+          btn.setAttribute('aria-expanded', String(open));
+          var label = open ? btn.getAttribute('data-label-close') : btn.getAttribute('data-label-open');
+          if (label) btn.setAttribute('aria-label', label);
+        }
+
+        function toggleMenu() {
+          var list = menuList();
+          if (!list) return;
+          setMenu(list.getAttribute('data-open') !== 'true');
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+
+          if (target.closest('[data-theme-toggle]')) {
+            toggleTheme();
+            return;
+          }
+          if (target.closest('[data-menu-toggle]')) {
+            toggleMenu();
+            return;
+          }
+          if (target.closest('#primary-nav a')) {
+            setMenu(false);
+            return;
+          }
+          if (target.closest('[data-print]')) {
+            window.print();
+            return;
+          }
+          var list = menuList();
+          if (list && list.getAttribute('data-open') === 'true' && !target.closest('.site-header')) {
+            setMenu(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape') return;
+          var list = menuList();
+          if (list && list.getAttribute('data-open') === 'true') {
+            setMenu(false);
+            var btn = menuButton();
+            if (btn) btn.focus();
+          }
+        });
+
+        media.addEventListener('change', syncThemeButton);
+        syncThemeButton();
+      })();
+    </script>
+  </body>
+</html>
