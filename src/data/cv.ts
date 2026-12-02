@@ -52,6 +52,8 @@ export interface Project {
   url?: string;
   images?: ProjectImage[];
   featured?: boolean;
+  /** Se muestra solo al desplegar «Ver más proyectos». */
+  secondary?: boolean;
 }
 
 export interface SkillGroup {
@@ -116,8 +118,8 @@ export const profile: Profile = {
     en: 'Senior Backend Engineer and Full Stack Developer with 9+ years of experience.',
   },
   about: {
-    es: 'Soy desarrollador Full Stack con más de 9 años de experiencia transformando ideas complejas en productos de software reales, mantenibles y escalables. Mi especialidad está en el <strong>backend</strong> y en el diseño de <strong>arquitecturas limpias</strong> (hexagonal y clean architecture), aunque me desenvuelvo con total comodidad en el frontend moderno con Vue, React y Quasar. He trabajado en sectores como salud, turismo, gobierno, eventos y comercio mayorista, tanto en Venezuela como en Chile, liderando desde la definición técnica hasta el despliegue en producción sobre AWS y Azure. Me apasiona la curiosidad, el código limpio, la automatización de procesos y el uso de agentes de IA para potenciar el desarrollo.',
-    en: "I'm a Full Stack Developer with 9+ years of experience turning complex ideas into real, maintainable and scalable software products. My specialty is the <strong>backend</strong> and designing <strong>clean architectures</strong> (hexagonal and clean architecture), while I am fully comfortable in modern frontends with Vue, React and Quasar. I have worked across healthcare, tourism, government, events and wholesale commerce, in both Venezuela and Chile, leading from technical definition to production deployment on AWS and Azure. I'm driven by curiosity, clean code, process automation and using AI agents to boost development.",
+    es: 'Soy desarrollador Full Stack con más de 9 años de experiencia transformando ideas complejas en productos de software reales, mantenibles y escalables. Comencé coordinando proyectos tecnológicos para el sector público venezolano y desde entonces he cubierto el ciclo completo: backend, frontend, apps móviles y de escritorio, bases de datos, infraestructura y despliegue. Mi especialidad está en el <strong>backend</strong> y en el diseño de <strong>arquitecturas limpias</strong> (hexagonal y clean architecture), con Node.js, TypeScript, Laravel y PHP, aunque me desenvuelvo con total comodidad en el frontend moderno con Vue, React, Next.js y Quasar, y en móvil con Flutter. He trabajado en salud, emergencias, gobierno, turismo, eventos, comercio mayorista, logística y transporte, automotriz y retail, en Venezuela, Chile y proyectos con operación en Estados Unidos, liderando desde la definición técnica hasta el despliegue en producción sobre AWS y Azure con Docker y CI/CD, y acompañando equipos de desarrollo. También fundé FaySor, mi estudio personal de productos, integraciones y automatizaciones. Me apasiona la curiosidad, el código limpio, la automatización de procesos y el uso de agentes de IA para potenciar el desarrollo.',
+    en: "I'm a Full Stack Developer with 9+ years of experience turning complex ideas into real, maintainable and scalable software products. I started out coordinating technology projects for the Venezuelan public sector, and since then I've covered the full cycle: backend, frontend, mobile and desktop apps, databases, infrastructure and deployment. My specialty is the <strong>backend</strong> and designing <strong>clean architectures</strong> (hexagonal and clean architecture) with Node.js, TypeScript, Laravel and PHP, while I'm fully comfortable in modern frontends with Vue, React, Next.js and Quasar, and in mobile with Flutter. I've worked in healthcare, emergency response, government, tourism, events, wholesale commerce, logistics and transport, automotive and retail, in Venezuela, Chile and projects operating in the United States, leading from technical definition to production deployment on AWS and Azure with Docker and CI/CD, and mentoring development teams. I also founded FaySor, my personal studio for products, integrations and automation. I'm driven by curiosity, clean code, process automation and using AI agents to boost development.",
   },
   quote: {
     es: 'No tengo talento especial alguno, tan solo soy apasionadamente curioso.',
@@ -131,6 +133,48 @@ export const profile: Profile = {
 /* ------------------------------------------------------------------ */
 
 export const experience: Experience[] = [
+  {
+    id: 'servisan',
+    role: { es: 'Full Stack Developer', en: 'Full Stack Developer' },
+    org: 'Servisan',
+    location: { es: 'Remoto', en: 'Remote' },
+    period: { es: 'oct 2024 — nov 2026', en: 'Oct 2024 — Nov 2026' },
+    summary: {
+      es: 'Desarrollo full stack de una plataforma de gestión logística y transporte de materiales, con backend REST en Node.js y TypeScript, frontend en Next.js y app móvil en Flutter publicada en Android e iOS.',
+      en: 'Full stack development of a logistics and material-transport management platform, with a Node.js and TypeScript REST backend, a Next.js frontend and a Flutter mobile app published on Android and iOS.',
+    },
+    highlights: [
+      {
+        es: 'Diseñé y desarrollé el backend REST de la plataforma: Node.js, TypeScript, Express, Prisma y MySQL.',
+        en: 'Designed and built the platform\u2019s REST backend: Node.js, TypeScript, Express, Prisma and MySQL.',
+      },
+      {
+        es: 'Implementé autenticación multi-rol con JWT (Admin, Manager, Dispatcher y Driver), soft delete global, aislamiento de datos por división de transporte y revocación de sesiones en tiempo real con Socket.io.',
+        en: 'Implemented multi-role JWT authentication (Admin, Manager, Dispatcher and Driver), global soft delete, data isolation by transport division and real-time session revocation with Socket.io.',
+      },
+      {
+        es: 'Construí el frontend en <strong>Next.js</strong> y la app móvil en <strong>Flutter</strong> publicada en Android y iOS, incluyendo el control de versión para forzar actualizaciones del cliente.',
+        en: 'Built the <strong>Next.js</strong> frontend and the <strong>Flutter</strong> mobile app published on Android and iOS, including version control to force client updates.',
+      },
+      {
+        es: 'Automaticé procesos operativos con tareas cron (limpieza de pre-cargas y programación de despachos) y notificaciones push con Firebase.',
+        en: 'Automated operational processes with cron jobs (pre-load cleanup and dispatch scheduling) and Firebase push notifications.',
+      },
+      {
+        es: 'Integré AWS S3 con URLs prefirmadas y optimización de imágenes, Twilio para verificación por SMS, SendGrid para email y Google Maps Distance Matrix para el cálculo de rutas y millas.',
+        en: 'Integrated AWS S3 with presigned URLs and image optimization, Twilio for SMS verification, SendGrid for email and Google Maps Distance Matrix for route and mileage calculation.',
+      },
+      {
+        es: 'Construí una suite de tests de integración contra MySQL real y establecí el pipeline CI/CD con GitHub Actions y Docker, con despliegue a producción y dev y releases versionadas.',
+        en: 'Built a suite of integration tests against a real MySQL database and set up the CI/CD pipeline with GitHub Actions and Docker, with production and dev deployments and versioned releases.',
+      },
+      {
+        es: 'Definí arquitectura, estándares de código y pipeline CI/CD, y acompañé al equipo de 6+ desarrolladores.',
+        en: 'Defined architecture, coding standards and the CI/CD pipeline, and mentored a team of 6+ developers.',
+      },
+    ],
+    stack: ['Node.js', 'TypeScript', 'Express', 'Prisma', 'MySQL', 'Next.js', 'Flutter', 'Socket.IO', 'AWS S3', 'Twilio', 'SendGrid', 'Firebase', 'Google Maps', 'Jest', 'Docker', 'GitHub Actions'],
+  },
   {
     id: 'wingsoft',
     role: { es: 'Full Stack Developer', en: 'Full Stack Developer' },
@@ -152,6 +196,10 @@ export const experience: Experience[] = [
         en: 'Built the back-office plus mobile and desktop apps for <strong>Mercado Mayorista</strong>, the access-control and billing system of a wholesale market, using hexagonal and clean architecture.',
       },
       {
+        es: 'Entre sep 2021 y mar 2024 desarrollé una <strong>API de leads de contacto</strong> para la compra de vehículos de una empresa del sector automotriz, construida con Express y Sequelize bajo el patrón MVC, con integración de clientes externos mediante webhooks.',
+        en: 'From Sep 2021 to Mar 2024 I built a <strong>contact-lead API</strong> for vehicle purchases at an automotive company, using Express and Sequelize with the MVC pattern, plus external client integration through webhooks.',
+      },
+      {
         es: 'Implementé soluciones en tiempo real con Socket.IO y caché con Redis, e integré despliegues sobre AWS, Azure y Laravel Forge.',
         en: 'Implemented real-time solutions with Socket.IO and caching with Redis, and integrated deployments on AWS, Azure and Laravel Forge.',
       },
@@ -160,7 +208,7 @@ export const experience: Experience[] = [
         en: 'Introduced AI agents into the development workflow to speed up delivery and improve code quality.',
       },
     ],
-    stack: ['Laravel', 'Node.js', 'Vue', 'Quasar', 'PostgreSQL', 'MongoDB', 'Redis', 'Socket.IO', 'AWS', 'Azure', 'Docker'],
+    stack: ['Laravel', 'Node.js', 'Express', 'Sequelize', 'Vue', 'Quasar', 'PostgreSQL', 'MongoDB', 'Redis', 'Socket.IO', 'AWS', 'Azure', 'Docker'],
   },
   {
     id: 'smartcode',
@@ -197,10 +245,18 @@ export const experience: Experience[] = [
     period: { es: 'ene 2020 — presente', en: 'Jan 2020 — Present' },
     current: true,
     summary: {
-      es: 'Marca y estudio personal desde el que diseño, desarrollo y mantengo productos web, sitios para clientes y automatizaciones.',
-      en: 'My personal brand and studio, where I design, build and maintain web products, client websites and automation.',
+      es: 'Marca y estudio personal desde el que diseño, desarrollo y mantengo productos web, integraciones, sitios para clientes, automatizaciones y soluciones de IA.',
+      en: 'My personal brand and studio, where I design, build and maintain web products, integrations, client websites, automation and AI solutions.',
     },
     highlights: [
+      {
+        es: 'Entre sep y oct 2024 realicé la <strong>integración con Walmart</strong> en el backoffice de gestión y control de productos de BL Trading, que inicialmente integraba Mercado Libre.',
+        en: 'Between Sep and Oct 2024 I built the <strong>Walmart integration</strong> into BL Trading\u2019s product management and control backoffice, which initially integrated Mercado Libre.',
+      },
+      {
+        es: 'En sep 2023 desarrollé un <strong>chat de IA para un evento presencial en Chile</strong>, integrando OpenAI para las respuestas, reconocimiento de voz con Whisper y síntesis de voz con ElevenLabs.',
+        en: 'In Sep 2023 I built an <strong>AI chat for an in-person event in Chile</strong>, integrating OpenAI for responses, speech recognition with Whisper and voice synthesis with ElevenLabs.',
+      },
       {
         es: 'Diseñé y desarrollé el <strong>Blog FaySor</strong> y el sitio de creaciones propias, con enfoque en rendimiento y SEO.',
         en: 'Designed and built the <strong>FaySor Blog</strong> and the personal creations site, focused on performance and SEO.',
@@ -214,7 +270,7 @@ export const experience: Experience[] = [
         en: 'Automated processes with scripting and built monitoring bots (for example, to check server availability).',
       },
     ],
-    stack: ['PHP', 'JavaScript', 'Python', 'Node.js', 'HTML', 'CSS', 'Automatización'],
+    stack: ['PHP', 'JavaScript', 'Python', 'Node.js', 'OpenAI', 'Whisper', 'ElevenLabs', 'HTML', 'CSS', 'Automatización'],
   },
   {
     id: 'dtic',
@@ -246,6 +302,18 @@ export const experience: Experience[] = [
 
 export const projects: Project[] = [
   {
+    id: 'servisan-api',
+    name: 'Gestión de transporte y logística (multi-división, multi-rol)',
+    client: 'Servisan',
+    year: 'oct 2024 — nov 2026',
+    featured: true,
+    description: {
+      es: 'Una plataforma de gestión logística y transporte de materiales (arena y grava) con operación en Florida. Administra órdenes de transporte, rutas, conductores, plantas de trabajo, materiales y divisiones, con aislamiento de datos por división y roles. Incluye frontend en Next.js y app móvil en Flutter publicada en Android e iOS, notificaciones en tiempo real, tareas cron e integraciones con AWS S3, Twilio, SendGrid, Firebase y Google Maps.',
+      en: 'A logistics and materials transport management platform (sand and gravel) operating in Florida. It manages transport orders, routes, drivers, work plants, materials and transport divisions, with data isolation by division and role. It includes a Next.js frontend and a Flutter mobile app published on Android and iOS, real-time notifications, cron jobs and integrations with AWS S3, Twilio, SendGrid, Firebase and Google Maps.',
+    },
+    stack: ['Node.js', 'TypeScript', 'Express', 'Prisma', 'MySQL', 'Next.js', 'Flutter', 'Socket.IO', 'AWS S3', 'Firebase', 'Jest', 'Docker', 'GitHub Actions'],
+  },
+  {
     id: 'mercado-mayorista',
     name: 'Mercado Mayorista',
     client: 'Wingsoft',
@@ -270,10 +338,44 @@ export const projects: Project[] = [
     stack: ['Laravel', 'Vue', 'PostgreSQL', 'Socket.IO', 'AWS', 'Azure', 'Laravel Forge'],
   },
   {
+    id: 'api-leads-automotriz',
+    name: 'API de Leads — Concesionario de Vehículos',
+    client: 'Wingsoft',
+    year: 'sep 2021 — mar 2024',
+    description: {
+      es: 'API para la gestión de leads de contacto de clientes interesados en la compra de vehículos para una empresa del sector automotriz. Desarrollada con Express y Sequelize bajo el patrón MVC, con integración de clientes externos mediante webhooks.',
+      en: 'API for managing contact leads from customers interested in purchasing vehicles for an automotive company. Built with Express and Sequelize using the MVC pattern, with external client integration via webhooks.',
+    },
+    stack: ['Node.js', 'Express', 'Sequelize', 'MVC', 'Webhooks'],
+  },
+  {
+    id: 'integracion-walmart',
+    name: 'Integración de Walmart',
+    client: 'FaySor',
+    year: 'Backoffice · sep 2024 — oct 2024',
+    description: {
+      es: 'Integración de Walmart dentro del sistema de gestión y control de productos de BL Trading que inicialmente contaba con la integración de Mercado Libre.',
+      en: "Integration of Walmart into BL Trading’s product management and control system, which initially included integration with Mercado Libre.",
+    },
+    stack: ['Walmart', 'API REST', 'Integración de sistemas'],
+  },
+  {
+    id: 'chat-ia-evento',
+    name: 'Chat de IA para Evento Presencial',
+    client: 'FaySor',
+    year: 'Web · sep 2023',
+    description: {
+      es: 'Chat de IA desarrollado para un evento presencial en Chile, con integración de OpenAI para las respuestas, reconocimiento de voz con Whisper y síntesis de voz con ElevenLabs.',
+      en: 'AI chat built for an in-person event in Chile, integrating OpenAI for responses, speech recognition with Whisper and voice synthesis with ElevenLabs.',
+    },
+    stack: ['OpenAI', 'Whisper', 'ElevenLabs', 'IA conversacional'],
+  },
+  {
     id: 'canal-digital-turistico',
     name: 'Canal Digital Turístico',
     client: 'SMARTCODE-KEIRON',
     year: '2020',
+    secondary: true,
     url: 'https://chile.travel/',
     description: {
       es: 'Widget y panel de administración para integrar la oferta de actividades y servicios del Registro Nacional de Prestadores de Servicios Turísticos de Sernatur en múltiples plataformas.',
@@ -286,6 +388,7 @@ export const projects: Project[] = [
     name: 'FIBE — Ficha Básica de Emergencia',
     client: 'SMARTCODE-KEIRON',
     year: '2020',
+    secondary: true,
     description: {
       es: 'Instrumento que recopila información de los afectados por emergencias para que el Estado pueda gestionar la entrega de beneficios según el nivel de afectación de cada familia.',
       en: 'Tool that collects information from people affected by emergencies so the State can manage benefit delivery based on each family\u2019s level of impact.',
@@ -297,6 +400,7 @@ export const projects: Project[] = [
     name: 'SALTALA',
     client: 'SMARTCODE-KEIRON',
     year: '2019',
+    secondary: true,
     description: {
       es: 'Sistema online de gestión de filas que mejora el acceso a la salud y elimina las esperas presenciales en los centros médicos.',
       en: 'Online queue-management system that improves healthcare access and eliminates in-person waiting at medical centers.',
@@ -331,6 +435,7 @@ export const projects: Project[] = [
     name: 'Blog FaySor',
     client: 'FaySor',
     year: 'Web',
+    secondary: true,
     images: [
       {
         src: '/img/imagenes/blog-faysor-escritorio.png',
@@ -353,6 +458,7 @@ export const projects: Project[] = [
     name: 'Creación FaySor',
     client: 'FaySor',
     year: 'Web',
+    secondary: true,
     images: [
       {
         src: '/img/imagenes/creaciones-faysor.png',
@@ -375,6 +481,7 @@ export const projects: Project[] = [
     name: 'Iglesia Unción Divina',
     client: 'FaySor',
     year: 'Web',
+    secondary: true,
     images: [
       {
         src: '/img/imagenes/iglesia-uncion-divina.png',
@@ -403,13 +510,13 @@ export const skillGroups: SkillGroup[] = [
     id: 'frontend',
     icon: 'layout',
     title: { es: 'Frontend', en: 'Frontend' },
-    items: ['JavaScript (ES6+)', 'Vue.js', 'React', 'Quasar', 'jQuery', 'HTML5', 'CSS3', 'Bootstrap', 'Materialize', 'Foundation'],
+    items: ['JavaScript (ES6+)', 'TypeScript', 'Vue.js', 'React', 'Next.js', 'Quasar', 'Flutter', 'jQuery', 'HTML5', 'CSS3', 'Bootstrap', 'Materialize', 'Foundation'],
   },
   {
     id: 'backend',
     icon: 'server',
     title: { es: 'Backend', en: 'Backend' },
-    items: ['Node.js', 'Express', 'Koa', 'NestJS', 'PHP', 'Laravel', 'CodeIgniter', 'Phalcon', 'Python', 'Django REST', '.NET Core', 'Socket.IO'],
+    items: ['Node.js', 'Express', 'Koa', 'NestJS', 'Prisma', 'Zod', 'JWT', 'PHP', 'Laravel', 'CodeIgniter', 'Phalcon', 'Python', 'Django REST', '.NET Core', 'Socket.IO'],
   },
   {
     id: 'databases',
@@ -421,13 +528,13 @@ export const skillGroups: SkillGroup[] = [
     id: 'cloud',
     icon: 'cloud',
     title: { es: 'Cloud & DevOps', en: 'Cloud & DevOps' },
-    items: ['AWS', 'Azure', 'Laravel Forge', 'Docker', 'Git', 'CI/CD', 'Scripting', 'Automatización de procesos'],
+    items: ['AWS', 'Azure', 'Laravel Forge', 'Docker', 'Git', 'GitHub Actions', 'CI/CD', 'Sentry', 'Scripting', 'Automatización de procesos'],
   },
   {
     id: 'architecture',
     icon: 'layers',
     title: { es: 'Arquitectura & Metodología', en: 'Architecture & Methodology' },
-    items: ['MVC', 'Arquitectura Hexagonal', 'Clean Architecture', 'SOLID', 'SCRUM', 'Testing unitario', 'Agentes de IA'],
+    items: ['MVC', 'Arquitectura Hexagonal', 'Clean Architecture', 'SOLID', 'SCRUM', 'Testing unitario', 'Testing de integración', 'Agentes de IA'],
   },
   {
     id: 'security',
@@ -509,15 +616,22 @@ export const knowsAbout: string[] = [
   'PHP',
   'Laravel',
   'Node.js',
+  'TypeScript',
+  'Express',
+  'Prisma',
   'Vue.js',
   'React',
+  'Next.js',
   'Quasar',
+  'Flutter',
   'PostgreSQL',
+  'MySQL',
   'MongoDB',
   'Redis',
   'AWS',
   'Azure',
   'Docker',
+  'CI/CD',
   'Artificial Intelligence Agents',
 ];
 

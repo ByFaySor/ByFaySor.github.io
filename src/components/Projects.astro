@@ -4,6 +4,7 @@ import { useTranslations } from '../i18n/utils';
 import { projects } from '../data/cv';
 import Section from './Section.astro';
 import ProjectCard from './ProjectCard.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -11,6 +12,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const primaryProjects = projects.filter((project) => !project.secondary);
+const secondaryProjects = projects.filter((project) => project.secondary);
+const hasSecondary = secondaryProjects.length > 0;
 ---
 
 <Section
@@ -19,6 +24,19 @@ const t = useTranslations(lang);
   lead={t('projects.lead')}
 >
   <div class="projects">
-    {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+    {primaryProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
   </div>
+
+  {hasSecondary && (
+    <details class="projects__more">
+      <summary class="btn btn--ghost projects__toggle">
+        <span class="projects__toggle-more">{t('projects.showMore')}</span>
+        <span class="projects__toggle-less">{t('projects.showLess')}</span>
+        <Icon name="chevronDown" size={16} />
+      </summary>
+      <div class="projects__secondary">
+        {secondaryProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
+      </div>
+    </details>
+  )}
 </Section>

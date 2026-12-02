@@ -51,18 +51,20 @@ export const ui = {
     'about.fact.experience': 'Experiencia',
     'about.fact.experience.value': '9+ años',
     'about.fact.focus': 'Enfoque',
-    'about.fact.focus.value': 'Backend y full stack',
+    'about.fact.focus.value': 'Backend, Frontend y full stack',
     'about.fact.availability': 'Disponibilidad',
-    'about.fact.availability.value': 'Solo remoto',
+    'about.fact.availability.value': 'Remoto',
     'experience.eyebrow': 'Trayectoria',
     'experience.current': 'Actual',
     'experience.title': 'Experiencia profesional',
     'experience.lead':
-      'Una década creando software para empresas de salud, turismo, gobierno, eventos y comercio en Venezuela y Chile.',
+      'Más de nueve años creando software para empresas de salud, emergencias, gobierno, turismo, eventos, comercio mayorista, logística y transporte, automotriz y retail, en Venezuela, Chile y proyectos con operación en Estados Unidos.',
     'projects.eyebrow': 'Trabajo',
     'projects.title': 'Proyectos destacados',
     'projects.lead':
       'Selección de productos y plataformas en los que he participado como desarrollador, desde sistemas de gobierno hasta plataformas de eventos a escala.',
+    'projects.showMore': 'Ver más proyectos',
+    'projects.showLess': 'Ver menos proyectos',
     'skills.eyebrow': 'Tecnologías',
     'skills.title': 'Habilidades técnicas',
     'skills.lead':
@@ -126,11 +128,13 @@ export const ui = {
     'experience.current': 'Current',
     'experience.title': 'Professional experience',
     'experience.lead':
-      'A decade building software for healthcare, tourism, government, events and commerce companies across Venezuela and Chile.',
+      'More than nine years building software for healthcare, emergency response, government, tourism, events, wholesale commerce, logistics and transport, automotive and retail companies across Venezuela, Chile and projects operating in the United States.',
     'projects.eyebrow': 'Work',
     'projects.title': 'Featured projects',
     'projects.lead':
       'A selection of products and platforms I have helped build, from government systems to large-scale event platforms.',
+    'projects.showMore': 'Show more projects',
+    'projects.showLess': 'Show fewer projects',
     'skills.eyebrow': 'Technologies',
     'skills.title': 'Technical skills',
     'skills.lead': 'The stack and tools I use to take products from idea to production.',
