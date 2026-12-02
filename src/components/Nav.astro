@@ -38,6 +38,7 @@ const otherHref = other === 'es' ? '/' : '/en/';
       {links.map((link) => (
         <li><a href={`#${link.id}`}>{link.label}</a></li>
       ))}
+      <li><a href={lang === 'es' ? '/cv/' : '/en/cv/'}>{t('nav.cv')}</a></li>
     </ul>
 
     <div class="nav__actions">

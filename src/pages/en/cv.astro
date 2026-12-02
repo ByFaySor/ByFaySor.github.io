@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CvDocument from '../../components/CvDocument.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('en');
+---
+
+<BaseLayout lang="en" title={t('cv.title')} description={t('cv.description')}>
+  <CvDocument lang="en" />
+</BaseLayout>

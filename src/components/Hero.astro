@@ -40,9 +40,9 @@ const figureRole = lang === 'es' ? 'Ingeniero de software' : 'Software engineer'
         <a class="btn btn--ghost" href="#projects">
           <Icon name="code" size={18} /> {t('action.viewProjects')}
         </a>
-        <button class="btn btn--quiet" type="button" data-print>
-          <Icon name="printer" size={18} /> {t('action.print')}
-        </button>
+        <a class="btn btn--quiet" href={lang === 'es' ? '/cv/' : '/en/cv/'}>
+          <Icon name="printer" size={18} /> {t('action.cv')}
+        </a>
       </div>
 
       <ul class="hero__meta">

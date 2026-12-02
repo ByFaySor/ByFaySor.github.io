@@ -1,0 +1,925 @@
+/* ==========================================================================
+   CV imprimible — Adrian Romero (FaySor)
+   Documento A4 a una y dos columnas, derivado del sistema de diseño del
+   portafolio: paleta «Petrol & Marigold», tipografía Bricolage Grotesque +
+   IBM Plex Sans y detalles editoriales de dossier de ingeniería.
+   Pensado para reclutadores: texto seleccionable, secciones estándar y
+   botón de descarga / impresión.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+}
+
+.cv {
+  --cv-paper: #f3f4ef;
+  --cv-sheet: #ffffff;
+  --cv-ink: #101a17;
+  --cv-ink-2: #3c4a45;
+  --cv-ink-3: #5d6b66;
+  --cv-line: #d7ddd6;
+  --cv-line-strong: #b9c3bb;
+  --cv-surface: #f7f8f4;
+  --cv-brand: #0f6b5c;
+  --cv-brand-strong: #0a4f44;
+  --cv-signal: #e8a013;
+  --cv-signal-soft: #fbecc9;
+  --cv-signal-ink: #8a5a00;
+  --cv-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  min-height: 100vh;
+  background: var(--cv-paper);
+  color: var(--cv-ink);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cv *,
+.cv *::before,
+.cv *::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------------ Barra de pantalla ------------------------ */
+.cv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px clamp(16px, 4vw, 28px);
+  background: color-mix(in srgb, var(--cv-paper) 90%, transparent);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--cv-ink);
+  text-decoration: none;
+}
+.cv-bar__brand:hover {
+  text-decoration: none;
+}
+.cv-bar__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--cv-ink);
+  border-radius: 50%;
+  font-family: var(--cv-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex: none;
+}
+.cv-bar__mark::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cv-signal);
+  border: 2px solid var(--cv-paper);
+}
+.cv-bar__name {
+  display: block;
+  font-family: "Bricolage Grotesque", "Trebuchet MS", ui-sans-serif, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.cv-bar__meta {
+  display: block;
+  font-family: var(--cv-mono);
+  font-size: 0.64rem;
+  color: var(--cv-ink-3);
+}
+.cv-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid var(--cv-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cv-ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.cv-btn:hover {
+  border-color: var(--cv-ink);
+  background: var(--cv-sheet);
+  text-decoration: none;
+}
+.cv-btn--primary {
+  border-color: var(--cv-ink);
+  background: var(--cv-ink);
+  color: var(--cv-paper);
+}
+.cv-btn--primary:hover {
+  border-color: var(--cv-brand-strong);
+  background: var(--cv-brand-strong);
+  color: #fff;
+}
+.cv-lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+}
+.cv-lang a {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cv-lang a:hover {
+  color: var(--cv-ink);
+  text-decoration: none;
+}
+.cv-lang a[aria-current="page"] {
+  background: var(--cv-ink);
+  color: var(--cv-paper);
+}
+
+/* ------------------------------ Escenario ------------------------------- */
+.cv-stage {
+  padding: 30px clamp(14px, 4vw, 32px) 64px;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--cv-ink) 10%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  background-position: center top;
+}
+.cv-hint {
+  max-width: 210mm;
+  margin: 18px auto 0;
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 0.7rem;
+  text-align: center;
+}
+.cv-hint a {
+  color: var(--cv-brand);
+}
+
+/* ------------------------------ Hoja A4 --------------------------------- */
+.cv-sheet {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 13mm 14mm 15mm;
+  background: var(--cv-sheet);
+  border-radius: 2px;
+  box-shadow: 0 26px 60px -26px rgba(16, 26, 23, 0.45),
+    0 2px 6px rgba(16, 26, 23, 0.06);
+}
+.cv-sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+.cv-sheet a:hover {
+  color: var(--cv-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------ Encabezado ------------------------------ */
+.cv-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30mm;
+  gap: 8mm;
+  align-items: start;
+  padding-bottom: 5.5mm;
+  border-bottom: 1.2pt solid var(--cv-ink);
+}
+.cv-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1.2pt;
+  width: 27mm;
+  height: 1.6pt;
+  background: var(--cv-signal);
+}
+
+.cv-kicker {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 2.6mm;
+  color: var(--cv-brand);
+  font-family: var(--cv-mono);
+  font-size: 6.4pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.cv-kicker span {
+  color: var(--cv-signal-ink);
+}
+
+.cv-name {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Trebuchet MS", ui-sans-serif, sans-serif;
+  font-size: 30pt;
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.cv-name span {
+  display: block;
+}
+.cv-name span + span {
+  padding-left: 13mm;
+}
+
+.cv-role {
+  margin: 4mm 0 0;
+  color: var(--cv-brand);
+  font-family: "Bricolage Grotesque", "Trebuchet MS", ui-sans-serif, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.cv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 3mm 0 0;
+  color: var(--cv-ink-2);
+  font-size: 7.4pt;
+  font-weight: 500;
+}
+.cv-status .dot {
+  width: 1.9mm;
+  height: 1.9mm;
+  border-radius: 50%;
+  background: var(--cv-signal);
+  box-shadow: 0 0 0 1mm var(--cv-signal-soft, #fbecc9);
+  flex: none;
+}
+
+.cv-photo {
+  justify-self: end;
+  width: 30mm;
+  margin: 1mm 0 0;
+}
+.cv-photo__frame {
+  position: relative;
+  z-index: 0;
+  border-radius: 3.4mm;
+  background: #dfeee8;
+}
+.cv-photo__frame::before {
+  content: "";
+  position: absolute;
+  inset: 3.2mm -2.4mm -2.4mm 2.6mm;
+  z-index: -1;
+  border-radius: 3.4mm;
+  background: var(--cv-signal);
+}
+.cv-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: inherit;
+  filter: grayscale(1) contrast(1.04);
+}
+.cv-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+  margin-top: 3.4mm;
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------ Contacto -------------------------------- */
+.cv-contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.6mm 6mm;
+  margin: 4.5mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-contact__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2mm;
+  min-width: 0;
+}
+.cv-contact__item svg {
+  width: 3.3mm;
+  height: 3.3mm;
+  margin-top: 0.9mm;
+  color: var(--cv-brand);
+  flex: none;
+}
+.cv-contact__text {
+  min-width: 0;
+}
+.cv-contact__label {
+  display: block;
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.6pt;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.cv-contact__value {
+  display: block;
+  color: var(--cv-ink);
+  font-size: 7.5pt;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------ Secciones ------------------------------- */
+.cv-section {
+  margin-top: 5.5mm;
+}
+.cv-section__head {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  margin: 0 0 3mm;
+}
+.cv-section__head::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--cv-line-strong);
+}
+.cv-section__num {
+  color: var(--cv-signal-ink);
+  font-family: var(--cv-mono);
+  font-size: 6.2pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.cv-section__title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Trebuchet MS", ui-sans-serif, sans-serif;
+  font-size: 12.5pt;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Perfil */
+.cv-profile__text {
+  margin: 0;
+  color: var(--cv-ink-2);
+  font-size: 8.4pt;
+  line-height: 1.5;
+}
+.cv-core {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.6mm 2.4mm;
+  margin: 2.6mm 0 0;
+  padding-top: 2.4mm;
+  border-top: 0.5pt solid var(--cv-line);
+}
+.cv-core__label {
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cv-core__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm 2.2mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cv-ink);
+  font-family: var(--cv-mono);
+  font-size: 6.6pt;
+}
+.cv-core__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+}
+.cv-core__list li::before {
+  content: "·";
+  color: var(--cv-signal);
+  font-weight: 600;
+}
+.cv-core__list li:first-child::before {
+  content: none;
+}
+
+/* Experiencia */
+.cv-jobs {
+  display: grid;
+  gap: 4.6mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-job {
+  display: grid;
+  grid-template-columns: 26mm minmax(0, 1fr);
+  gap: 5mm;
+}
+.cv-job__side {
+  position: relative;
+  align-self: stretch;
+  padding-left: 4.4mm;
+  border-left: 0.5pt solid var(--cv-line-strong);
+}
+.cv-job__side::before {
+  content: "";
+  position: absolute;
+  left: -1.2mm;
+  top: 0.7mm;
+  width: 2.3mm;
+  height: 2.3mm;
+  border-radius: 50%;
+  background: var(--cv-sheet);
+  border: 0.7pt solid var(--cv-brand);
+}
+.cv-job--current .cv-job__side::before {
+  background: var(--cv-signal);
+  border-color: var(--cv-signal);
+}
+.cv-date {
+  display: grid;
+  gap: 0.6mm;
+  color: var(--cv-ink);
+  font-family: var(--cv-mono);
+  font-size: 6.5pt;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.cv-date__end {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1mm;
+  color: var(--cv-ink-3);
+}
+.cv-date__end::before {
+  content: "→";
+  color: var(--cv-signal);
+  font-weight: 600;
+}
+.cv-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 1.4mm;
+  padding: 0.7mm 2mm;
+  border: 0.5pt solid var(--cv-line);
+  border-radius: 999px;
+  background: var(--cv-surface);
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.6pt;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.cv-tag--now {
+  border-color: color-mix(in srgb, var(--cv-signal) 45%, var(--cv-line));
+  background: color-mix(in srgb, var(--cv-signal) 12%, var(--cv-surface));
+  color: var(--cv-signal-ink);
+}
+
+.cv-job__role {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Trebuchet MS", ui-sans-serif, sans-serif;
+  font-size: 10.4pt;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.cv-job__org {
+  color: var(--cv-brand);
+  font-weight: 600;
+}
+.cv-job__where {
+  margin: 0.8mm 0 1.4mm;
+  color: var(--cv-ink-3);
+  font-size: 6.9pt;
+  line-height: 1.35;
+}
+.cv-job__summary {
+  margin: 0 0 1.6mm;
+  color: var(--cv-ink-2);
+  font-size: 8pt;
+  line-height: 1.45;
+}
+.cv-bullets {
+  display: grid;
+  gap: 0.9mm;
+  margin: 0 0 1.9mm;
+  padding: 0;
+  list-style: none;
+}
+.cv-bullets li {
+  position: relative;
+  padding-left: 3.3mm;
+  color: var(--cv-ink-2);
+  font-size: 7.9pt;
+  line-height: 1.42;
+}
+.cv-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 1.4mm;
+  height: 1.4mm;
+  border-radius: 50%;
+  background: var(--cv-brand);
+}
+.cv-bullets strong {
+  color: var(--cv-ink);
+  font-weight: 600;
+}
+.cv-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9mm 1.2mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-tech li {
+  padding: 0.5mm 1.7mm;
+  border: 0.4pt solid var(--cv-line);
+  border-radius: 1mm;
+  background: var(--cv-surface);
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.8pt;
+  line-height: 1.35;
+}
+
+/* Proyectos */
+.cv-projects {
+  display: grid;
+  gap: 2.8mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-project {
+  display: grid;
+  gap: 0.7mm;
+}
+.cv-project__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1mm 2.6mm;
+}
+.cv-project__name {
+  color: var(--cv-ink);
+  font-size: 8.8pt;
+  font-weight: 600;
+}
+.cv-project__meta {
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 6.1pt;
+  letter-spacing: 0.01em;
+}
+.cv-project__desc {
+  margin: 0;
+  color: var(--cv-ink-2);
+  font-size: 7.8pt;
+  line-height: 1.42;
+}
+.cv-project__stack {
+  color: var(--cv-brand);
+  font-family: var(--cv-mono);
+  font-size: 6pt;
+  line-height: 1.3;
+}
+
+/* Habilidades */
+.cv-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.6mm 7mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-skill {
+  display: grid;
+  grid-template-columns: 27mm minmax(0, 1fr);
+  gap: 2.4mm;
+  align-items: baseline;
+}
+.cv-skill__label {
+  display: flex;
+  align-items: center;
+  color: var(--cv-ink);
+  font-size: 7.6pt;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cv-skill__label::before {
+  content: "";
+  width: 1.5mm;
+  height: 1.5mm;
+  margin-right: 1.8mm;
+  border-radius: 50%;
+  background: var(--cv-brand);
+  flex: none;
+}
+.cv-skill__items {
+  margin: 0;
+  color: var(--cv-ink-2);
+  font-size: 7.5pt;
+  line-height: 1.45;
+}
+
+/* Formación */
+.cv-edu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm;
+}
+.cv-edu__label {
+  margin: 0 0 2mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 0.8pt solid var(--cv-line-strong);
+  color: var(--cv-ink);
+  font-family: var(--cv-mono);
+  font-size: 6.2pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cv-edu__list {
+  display: grid;
+  gap: 2.6mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-edu__item {
+  display: grid;
+  gap: 0.5mm;
+}
+.cv-edu__meta {
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.9pt;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.cv-edu__title {
+  margin: 0;
+  color: var(--cv-ink);
+  font-size: 8pt;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.cv-edu__where {
+  margin: 0;
+  color: var(--cv-ink-2);
+  font-size: 7.2pt;
+  line-height: 1.35;
+}
+
+/* Recomendación */
+.cv-quote {
+  display: grid;
+  gap: 1mm;
+  margin: 0;
+  padding-left: 4.2mm;
+  border-left: 2pt solid var(--cv-signal);
+}
+.cv-quote p {
+  margin: 0;
+  color: var(--cv-ink-2);
+  font-size: 7.7pt;
+  line-height: 1.42;
+}
+.cv-quote footer {
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.9pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.cv-quote footer b {
+  color: var(--cv-ink);
+  font-weight: 600;
+}
+
+/* Pie del documento */
+.cv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm 6mm;
+  margin-top: 7mm;
+  padding-top: 2.6mm;
+  border-top: 0.5pt solid var(--cv-line-strong);
+  color: var(--cv-ink-3);
+  font-family: var(--cv-mono);
+  font-size: 5.8pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------ Responsive ------------------------------ */
+@media screen and (max-width: 900px) {
+  .cv-stage {
+    padding-inline: 12px;
+  }
+  .cv-sheet {
+    padding: 22px 20px 30px;
+  }
+  .cv-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .cv-photo {
+    justify-self: start;
+    width: 120px;
+  }
+  .cv-name {
+    font-size: 40px;
+  }
+  .cv-name span + span {
+    padding-left: 22px;
+  }
+  .cv-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+  .cv-job {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .cv-job__side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 0 14px;
+  }
+  .cv-job__side::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .cv-tag {
+    margin-top: 0;
+  }
+  .cv-skill {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .cv-skills,
+  .cv-edu {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 620px) {
+  .cv-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cv-bar__brand {
+    display: none;
+  }
+  .cv-sheet {
+    padding: 20px 16px 26px;
+  }
+  .cv-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------ Impresión ------------------------------- */
+@page {
+  size: A4;
+  margin: 12mm 14mm 14mm;
+}
+
+@media print {
+  .cv {
+    min-height: 0;
+    background: #fff;
+    font-size: 8.3pt;
+  }
+  .cv,
+  .cv * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv-bar,
+  .cv-hint {
+    display: none !important;
+  }
+  .cv-stage {
+    padding: 0;
+    background: none;
+  }
+  .cv-sheet {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Evitamos cortes incómodos entre página y página. */
+  .cv-head,
+  .cv-profile {
+    break-inside: avoid;
+  }
+  .cv-section__head {
+    break-after: avoid;
+  }
+  .cv-job,
+  .cv-project,
+  .cv-skill,
+  .cv-edu,
+  .cv-quote {
+    break-inside: avoid;
+  }
+  .cv-bullets li,
+  .cv-job__summary,
+  .cv-project__desc {
+    orphans: 2;
+    widows: 2;
+  }
+  .cv-foot {
+    break-inside: avoid;
+    margin-top: 6mm;
+  }
+}

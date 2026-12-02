@@ -1,0 +1,364 @@
+---
+import '../styles/cv.css';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import Icon from './Icon.astro';
+import {
+  profile,
+  experience,
+  independentExperience,
+  skillGroups,
+  education,
+  certifications,
+  recommendations,
+  socials,
+  sortExperience,
+  pick,
+  type Experience,
+  type I18nText,
+} from '../data/cv';
+import {
+  cvSummary,
+  cvCoreStack,
+  cvProjects,
+  cvSkills,
+  cvExperienceSelection,
+  cvExperienceStackLimit,
+} from '../data/cv-document';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const homeHref = lang === 'es' ? '/' : '/en/';
+const pdfFile = lang === 'es' ? '/cv/adrian-romero-cv-es.pdf' : '/cv/adrian-romero-cv-en.pdf';
+const isEs = lang === 'es';
+
+const linkedin = socials.find((s) => s.id === 'linkedin');
+const github = socials.find((s) => s.id === 'github');
+
+const contact: { icon: string; label: string; value: string; href?: string }[] = [
+  {
+    icon: 'mail',
+    label: t('contact.email'),
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+  },
+  {
+    icon: 'phone',
+    label: t('contact.phone'),
+    value: profile.phoneDisplay,
+    href: `tel:${profile.phoneHref}`,
+  },
+  {
+    icon: 'mapPin',
+    label: t('contact.location'),
+    value: `Maturín, Venezuela · ${isEs ? 'Remoto' : 'Remote'}`,
+  },
+  {
+    icon: 'globe',
+    label: 'Web',
+    value: profile.website.replace(/^https?:\/\//, ''),
+    href: profile.website,
+  },
+  {
+    icon: 'linkedin',
+    label: 'LinkedIn',
+    value: 'in/adrian-romero-116a46189',
+    href: linkedin?.url,
+  },
+  {
+    icon: 'github',
+    label: 'GitHub',
+    value: 'github.com/ByFaySor',
+    href: github?.url,
+  },
+];
+
+/** Selecciona los bullets curados de un rol y normaliza el stack mostrado. */
+function bulletsFor(item: Experience): I18nText[] {
+  const indexes = cvExperienceSelection[item.id] ?? [0, 1, 2];
+  return indexes
+    .map((index) => item.highlights[index])
+    .filter((bullet): bullet is I18nText => Boolean(bullet));
+}
+
+/** Combina contexto de empresa y ubicación sin repetir la ciudad. */
+function jobWhere(item: Experience) {
+  const context = item.companyContext ? pick(item.companyContext, lang) : '';
+  const location = pick(item.location, lang);
+  const city = location.replace(/\s*\(.*?\)\s*/g, '').trim();
+  const parts = [context];
+
+  if (context && city && context.toLowerCase().includes(city.toLowerCase())) {
+    if (/remoto|remote/i.test(location) && !/remoto|remote/i.test(context)) {
+      parts.push(isEs ? 'Remoto' : 'Remote');
+    }
+  } else if (location) {
+    parts.push(location);
+  }
+
+  return parts.filter(Boolean).join(' · ');
+}
+
+const jobs = [...sortExperience(experience), ...sortExperience(independentExperience)];
+const recommendation = recommendations[0];
+
+/** Separa el periodo en inicio y fin para la columna de fechas del CV. */
+function splitPeriod(period: string) {
+  const [start, end] = period.split('—').map((part) => part.trim());
+  return { start: start ?? period, end: end ?? '' };
+}
+
+const sectionNumbers = {
+  profile: '01',
+  experience: '02',
+  projects: '03',
+  skills: '04',
+  education: '05',
+  recommendation: '06',
+};
+---
+
+<div class="cv">
+  <div class="cv-bar">
+    <a class="cv-bar__brand" href={homeHref}>
+      <span class="cv-bar__mark" aria-hidden="true">ar</span>
+      <span>
+        <span class="cv-bar__name">Adrian Romero</span>
+        <span class="cv-bar__meta">{isEs ? 'CV / FaySor' : 'Résumé / FaySor'}</span>
+      </span>
+    </a>
+
+    <div class="cv-bar__actions">
+      <a class="cv-btn cv-btn--primary" href={pdfFile} download>
+        <Icon name="download" size={16} /> {t('cv.download')}
+      </a>
+      <button class="cv-btn" type="button" data-print>
+        <Icon name="printer" size={16} /> {t('cv.print')}
+      </button>
+      <a class="cv-btn" href={homeHref}>
+        <Icon name="arrowLeft" size={16} /> {t('cv.back')}
+      </a>
+      <div class="cv-lang" role="group" aria-label={t('lang.switch')}>
+        <a href="/cv/" hreflang="es" lang="es" aria-current={lang === 'es' ? 'page' : undefined}>
+          ES
+        </a>
+        <a href="/en/cv/" hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>
+          EN
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cv-stage" id="main">
+    <article class="cv-sheet" lang={lang}>
+      <header class="cv-head">
+        <div class="cv-head__id">
+          <p class="cv-kicker">
+            {isEs ? 'Currículum' : 'Résumé'} · <span>{profile.alias}</span>
+          </p>
+          <h1 class="cv-name">
+            <span>Adrian</span> <span>Romero</span>
+          </h1>
+          <p class="cv-role">{pick(profile.title, lang)}</p>
+          <p class="cv-status">
+            <span class="dot" aria-hidden="true"></span>
+            {t('hero.status')} · {isEs ? 'Trabajo remoto' : 'Remote work'}
+          </p>
+        </div>
+
+        <figure class="cv-photo">
+          <div class="cv-photo__frame">
+            <img
+              src={profile.photo}
+              alt={isEs ? 'Retrato profesional de Adrian Romero' : 'Professional portrait of Adrian Romero'}
+              width="1080"
+              height="718"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption>
+            <span>{profile.alias}</span>
+            <span>{isEs ? 'Ingeniero de software' : 'Software engineer'}</span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <ul class="cv-contact" role="list">
+        {contact.map((item) => (
+          <li class="cv-contact__item">
+            <Icon name={item.icon} size={14} />
+            <span class="cv-contact__text">
+              <span class="cv-contact__label">{item.label}</span>
+              {item.href ? (
+                <a class="cv-contact__value" href={item.href}>{item.value}</a>
+              ) : (
+                <span class="cv-contact__value">{item.value}</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <section class="cv-section cv-profile" aria-labelledby="cv-profile-title">
+        <div class="cv-section__head">
+          <span class="cv-section__num">{sectionNumbers.profile}</span>
+          <h2 class="cv-section__title" id="cv-profile-title">{t('about.eyebrow')}</h2>
+        </div>
+        <p class="cv-profile__text">{pick(cvSummary, lang)}</p>
+        <div class="cv-core">
+          <span class="cv-core__label">{t('cv.core')}</span>
+          <ul class="cv-core__list" role="list">
+            {cvCoreStack.map((tech) => <li>{tech}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-experience-title">
+        <div class="cv-section__head">
+          <span class="cv-section__num">{sectionNumbers.experience}</span>
+          <h2 class="cv-section__title" id="cv-experience-title">{t('experience.title')}</h2>
+        </div>
+        <ol class="cv-jobs" role="list">
+          {jobs.map((item) => (
+            <li class:list={['cv-job', item.current && 'cv-job--current']}>
+              <div class="cv-job__side">
+                <span class="cv-date">
+                  {splitPeriod(pick(item.period, lang)).start}
+                  {splitPeriod(pick(item.period, lang)).end && (
+                    <span class="cv-date__end">{splitPeriod(pick(item.period, lang)).end}</span>
+                  )}
+                </span>
+                {item.employmentType && (
+                  <span class:list={['cv-tag', item.current && 'cv-tag--now']}>
+                    {pick(item.employmentType, lang)}
+                  </span>
+                )}
+              </div>
+              <div class="cv-job__body">
+                <h3 class="cv-job__role">
+                  {pick(item.role, lang)}
+                  <span class="cv-job__org">
+                    · {item.orgUrl ? <a href={item.orgUrl}>{item.org}</a> : item.org}
+                  </span>
+                </h3>
+                <p class="cv-job__where">{jobWhere(item)}</p>
+                <p class="cv-job__summary">{pick(item.summary, lang)}</p>
+                <ul class="cv-bullets" role="list">
+                  {bulletsFor(item).map((bullet) => <li set:html={pick(bullet, lang)} />)}
+                </ul>
+                <ul class="cv-tech" role="list">
+                  {item.stack.slice(0, cvExperienceStackLimit).map((tech) => <li>{tech}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-projects-title">
+        <div class="cv-section__head">
+          <span class="cv-section__num">{sectionNumbers.projects}</span>
+          <h2 class="cv-section__title" id="cv-projects-title">{t('projects.title')}</h2>
+        </div>
+        <ul class="cv-projects" role="list">
+          {cvProjects.map((project) => (
+            <li class="cv-project">
+              <div class="cv-project__head">
+                <span class="cv-project__name">{pick(project.name, lang)}</span>
+                <span class="cv-project__meta">{project.client} · {pick(project.period, lang)}</span>
+              </div>
+              <p class="cv-project__desc">{pick(project.description, lang)}</p>
+              <span class="cv-project__stack">{project.stack.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-skills-title">
+        <div class="cv-section__head">
+          <span class="cv-section__num">{sectionNumbers.skills}</span>
+          <h2 class="cv-section__title" id="cv-skills-title">{t('skills.title')}</h2>
+        </div>
+        <ul class="cv-skills" role="list">
+          {cvSkills.map((group) => {
+            const source = skillGroups.find((item) => item.id === group.id);
+            return (
+              <li class="cv-skill">
+                <span class="cv-skill__label">{source ? pick(source.title, lang) : group.id}</span>
+                <p class="cv-skill__items">{group.items.join(' · ')}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-education-title">
+        <div class="cv-section__head">
+          <span class="cv-section__num">{sectionNumbers.education}</span>
+          <h2 class="cv-section__title" id="cv-education-title">{t('education.title')}</h2>
+        </div>
+        <div class="cv-edu">
+          <div class="cv-edu__col">
+            <h3 class="cv-edu__label">{t('nav.education')}</h3>
+            <ul class="cv-edu__list" role="list">
+              {education.map((item) => (
+                <li class="cv-edu__item">
+                  <span class="cv-edu__meta">{item.period} · {pick(item.location, lang)}</span>
+                  <p class="cv-edu__title">{pick(item.degree, lang)}</p>
+                  <p class="cv-edu__where">
+                    {item.institutionUrl ? <a href={item.institutionUrl}>{item.institution}</a> : item.institution}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="cv-edu__col">
+            <h3 class="cv-edu__label">{t('education.credentials')}</h3>
+            <ul class="cv-edu__list" role="list">
+              {certifications.map((item) => (
+                <li class="cv-edu__item">
+                  <span class="cv-edu__meta">{item.issuer} · {item.date}</span>
+                  <p class="cv-edu__title">
+                    <a href={item.credentialUrl}>{pick(item.name, lang)}</a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {recommendation && (
+        <section class="cv-section" aria-labelledby="cv-recommendation-title">
+          <div class="cv-section__head">
+            <span class="cv-section__num">{sectionNumbers.recommendation}</span>
+            <h2 class="cv-section__title" id="cv-recommendation-title">{t('cv.recommendation')}</h2>
+          </div>
+          <blockquote class="cv-quote">
+            <p>{pick(recommendation.text, lang)}</p>
+            <footer>
+              <b>{recommendation.name}</b>
+              {' · '}
+              <a href={recommendation.url}>{pick(recommendation.role, lang)}</a>
+            </footer>
+          </blockquote>
+        </section>
+      )}
+
+      <footer class="cv-foot">
+        <span>{profile.name} — {pick(profile.title, lang)}</span>
+        <span>faysor.com · {t('cv.updated')}</span>
+      </footer>
+    </article>
+
+    <p class="cv-hint">
+      {t('cv.hint')} · <a href={pdfFile} download>{t('cv.download')}</a>
+    </p>
+  </div>
+</div>
