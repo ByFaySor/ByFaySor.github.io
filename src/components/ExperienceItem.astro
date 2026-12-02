@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
-import type { Experience } from '../data/cv';
+import { pick, type Experience } from '../data/cv';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -11,10 +11,13 @@ interface Props {
 
 const { item, lang } = Astro.props;
 const t = useTranslations(lang);
-const role = lang === 'es' ? item.role.es : item.role.en;
-const location = lang === 'es' ? item.location.es : item.location.en;
-const period = lang === 'es' ? item.period.es : item.period.en;
-const summary = lang === 'es' ? item.summary.es : item.summary.en;
+const role = pick(item.role, lang);
+const location = pick(item.location, lang);
+const period = pick(item.period, lang);
+const summary = pick(item.summary, lang);
+const employmentType = item.employmentType ? pick(item.employmentType, lang) : undefined;
+const companyContext = item.companyContext ? pick(item.companyContext, lang) : undefined;
+const overlapNote = item.overlapNote ? pick(item.overlapNote, lang) : undefined;
 ---
 
 <li class:list={['tl-item', item.current && 'tl-item--current']}>
@@ -24,7 +27,7 @@ const summary = lang === 'es' ? item.summary.es : item.summary.en;
   </div>
 
   <div class="tl-body">
-    <h3 class="tl-role">{role}</h3>
+    <h4 class="tl-role">{role}</h4>
     <p class="tl-org">
       {item.orgUrl ? (
         <a href={item.orgUrl} target="_blank" rel="noopener noreferrer">
@@ -35,15 +38,26 @@ const summary = lang === 'es' ? item.summary.es : item.summary.en;
       )}
     </p>
 
+    {companyContext && <p class="tl-context">{companyContext}</p>}
+
+    {(employmentType || item.concurrent) && (
+      <p class="tl-badges">
+        {employmentType && <span class="tl-badge">{employmentType}</span>}
+        {item.concurrent && <span class="tl-badge tl-badge--parallel">{t('experience.parallel')}</span>}
+      </p>
+    )}
+
     <p class="tl-loc">
       <Icon name="mapPin" size={14} /> {location}
     </p>
 
     <p class="tl-desc">{summary}</p>
 
+    {overlapNote && <p class="tl-note">{overlapNote}</p>}
+
     <ul class="tl-list" role="list">
       {item.highlights.map((h) => (
-        <li set:html={lang === 'es' ? h.es : h.en} />
+        <li set:html={pick(h, lang)} />
       ))}
     </ul>
 

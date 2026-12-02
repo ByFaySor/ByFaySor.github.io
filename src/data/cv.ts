@@ -29,7 +29,19 @@ export interface Experience {
   orgUrl?: string;
   location: I18nText;
   period: I18nText;
+  /** Fecha de inicio en formato YYYY o YYYY-MM (solo para ordenar). */
+  startDate: string;
+  /** Fecha de fin en formato YYYY o YYYY-MM. Omitir si sigue vigente. */
+  endDate?: string;
   current?: boolean;
+  /** Relación laboral; se muestra como etiqueta cuando está definida. */
+  employmentType?: I18nText;
+  /** Marca roles compaginados con otro empleo. */
+  concurrent?: boolean;
+  /** Contexto breve de la empresa (sector, país). */
+  companyContext?: I18nText;
+  /** Aclaración opcional sobre el solapamiento con otro rol. */
+  overlapNote?: I18nText;
   summary: I18nText;
   highlights: I18nText[];
   stack: string[];
@@ -132,6 +144,11 @@ export const profile: Profile = {
 /* Experiencia                                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * `employmentType`, `concurrent`, `companyContext` y `overlapNote` son
+ * opcionales. En roles solapados conviene declarar el tipo de relación
+ * (por ejemplo, «Contrato» o «Part-time») para que no parezca doble empleo.
+ */
 export const experience: Experience[] = [
   {
     id: 'servisan',
@@ -139,38 +156,38 @@ export const experience: Experience[] = [
     org: 'Servisan',
     location: { es: 'Remoto', en: 'Remote' },
     period: { es: 'oct 2024 — nov 2026', en: 'Oct 2024 — Nov 2026' },
+    startDate: '2024-10',
+    endDate: '2026-11',
+    concurrent: true,
+    employmentType: { es: 'Contrato', en: 'Contract' },
+    companyContext: {
+      es: 'Logística y transporte de materiales · Florida, EE. UU.',
+      en: 'Materials logistics and transport · Florida, USA',
+    },
+    overlapNote: {
+      es: 'Compaginado con Wingsoft entre oct 2024 y sep 2026.',
+      en: 'Held alongside Wingsoft from Oct 2024 to Sep 2026.',
+    },
     summary: {
       es: 'Desarrollo full stack de una plataforma de gestión logística y transporte de materiales, con backend REST en Node.js y TypeScript, frontend en Next.js y app móvil en Flutter publicada en Android e iOS.',
       en: 'Full stack development of a logistics and material-transport management platform, with a Node.js and TypeScript REST backend, a Next.js frontend and a Flutter mobile app published on Android and iOS.',
     },
     highlights: [
       {
-        es: 'Diseñé y desarrollé el backend REST de la plataforma: Node.js, TypeScript, Express, Prisma y MySQL.',
-        en: 'Designed and built the platform\u2019s REST backend: Node.js, TypeScript, Express, Prisma and MySQL.',
+        es: 'Lideré el backend REST (Node.js, TypeScript, Express, Prisma y MySQL) y definí la arquitectura, los estándares de código y el pipeline CI/CD de un equipo de 6+ desarrolladores.',
+        en: 'Led the REST backend (Node.js, TypeScript, Express, Prisma and MySQL) and defined the architecture, coding standards and CI/CD pipeline for a team of 6+ developers.',
       },
       {
-        es: 'Implementé autenticación multi-rol con JWT (Admin, Manager, Dispatcher y Driver), soft delete global, aislamiento de datos por división de transporte y revocación de sesiones en tiempo real con Socket.io.',
-        en: 'Implemented multi-role JWT authentication (Admin, Manager, Dispatcher and Driver), global soft delete, data isolation by transport division and real-time session revocation with Socket.io.',
+        es: 'Implementé autenticación multi-rol con JWT, aislamiento de datos por división y revocación de sesiones en tiempo real con Socket.io.',
+        en: 'Implemented multi-role JWT authentication, data isolation by division and real-time session revocation with Socket.io.',
       },
       {
-        es: 'Construí el frontend en <strong>Next.js</strong> y la app móvil en <strong>Flutter</strong> publicada en Android y iOS, incluyendo el control de versión para forzar actualizaciones del cliente.',
-        en: 'Built the <strong>Next.js</strong> frontend and the <strong>Flutter</strong> mobile app published on Android and iOS, including version control to force client updates.',
+        es: 'Construí el frontend en <strong>Next.js</strong> y la app móvil en <strong>Flutter</strong> publicada en Android e iOS, con control de versión para forzar actualizaciones del cliente.',
+        en: 'Built the <strong>Next.js</strong> frontend and the <strong>Flutter</strong> mobile app published on Android and iOS, with version control to force client updates.',
       },
       {
-        es: 'Automaticé procesos operativos con tareas cron (limpieza de pre-cargas y programación de despachos) y notificaciones push con Firebase.',
-        en: 'Automated operational processes with cron jobs (pre-load cleanup and dispatch scheduling) and Firebase push notifications.',
-      },
-      {
-        es: 'Integré AWS S3 con URLs prefirmadas y optimización de imágenes, Twilio para verificación por SMS, SendGrid para email y Google Maps Distance Matrix para el cálculo de rutas y millas.',
-        en: 'Integrated AWS S3 with presigned URLs and image optimization, Twilio for SMS verification, SendGrid for email and Google Maps Distance Matrix for route and mileage calculation.',
-      },
-      {
-        es: 'Construí una suite de tests de integración contra MySQL real y establecí el pipeline CI/CD con GitHub Actions y Docker, con despliegue a producción y dev y releases versionadas.',
-        en: 'Built a suite of integration tests against a real MySQL database and set up the CI/CD pipeline with GitHub Actions and Docker, with production and dev deployments and versioned releases.',
-      },
-      {
-        es: 'Definí arquitectura, estándares de código y pipeline CI/CD, y acompañé al equipo de 6+ desarrolladores.',
-        en: 'Defined architecture, coding standards and the CI/CD pipeline, and mentored a team of 6+ developers.',
+        es: 'Automaticé la operación con cron jobs y push, integré AWS S3, Twilio, SendGrid y Google Maps, y añadí tests de integración contra MySQL real.',
+        en: 'Automated operations with cron jobs and push notifications, integrated AWS S3, Twilio, SendGrid and Google Maps, and added integration tests against a real MySQL database.',
       },
     ],
     stack: ['Node.js', 'TypeScript', 'Express', 'Prisma', 'MySQL', 'Next.js', 'Flutter', 'Socket.IO', 'AWS S3', 'Twilio', 'SendGrid', 'Firebase', 'Google Maps', 'Jest', 'Docker', 'GitHub Actions'],
@@ -182,30 +199,33 @@ export const experience: Experience[] = [
     orgUrl: 'https://www.wingsoft.com/',
     location: { es: 'Santiago, Chile (remoto)', en: 'Santiago, Chile (remote)' },
     period: { es: 'sep 2020 — sep 2026', en: 'Sep 2020 — Sep 2026' },
+    startDate: '2020-09',
+    endDate: '2026-09',
+    employmentType: { es: 'Full-time', en: 'Full-time' },
+    companyContext: {
+      es: 'Software factory y consultoría cloud · Santiago, Chile',
+      en: 'Software factory and cloud consulting · Santiago, Chile',
+    },
     summary: {
       es: 'Desarrollé productos de software a medida y brindé consultoría cloud para empresas de distintos sectores. Fui responsable del diseño técnico, la implementación y el despliegue de plataformas de alta concurrencia.',
       en: 'Developed custom software products and provided cloud consulting for companies across several industries. Was responsible for the technical design, implementation and deployment of high-concurrency platforms.',
     },
     highlights: [
       {
-        es: 'Lideré el desarrollo backend de <strong>Plataforma de Eventos en Vivo</strong>, un producto de eventos online con auditorios, networking y videollamadas, gestionando la creación automática de infraestructura por evento.',
-        en: 'Led backend development of <strong>Plataforma de Eventos en Vivo</strong>, an online-events product with auditoriums, networking and video calls, handling automatic per-event infrastructure provisioning.',
+        es: 'Lideré el backend de <strong>Plataforma de Eventos en Vivo</strong> (auditorios, networking y videollamadas), con aprovisionamiento automático de infraestructura por evento.',
+        en: 'Led the backend of <strong>Plataforma de Eventos en Vivo</strong> (auditoriums, networking and video calls), with automatic per-event infrastructure provisioning.',
       },
       {
-        es: 'Construí el back-office y las aplicaciones móviles y de escritorio de <strong>Mercado Mayorista</strong>, el sistema de control de accesos y cobros de un mercado mayorista, bajo arquitectura hexagonal y clean architecture.',
-        en: 'Built the back-office plus mobile and desktop apps for <strong>Mercado Mayorista</strong>, the access-control and billing system of a wholesale market, using hexagonal and clean architecture.',
+        es: 'Construí el back-office y las apps móviles y de escritorio del sistema de accesos y cobros de <strong>Mercado Mayorista</strong>, bajo arquitectura hexagonal y clean architecture.',
+        en: 'Built the back-office plus mobile and desktop apps for <strong>Mercado Mayorista</strong>\u2019s access-control and billing system, using hexagonal and clean architecture.',
       },
       {
-        es: 'Entre sep 2021 y mar 2024 desarrollé una <strong>API de leads de contacto</strong> para la compra de vehículos de una empresa del sector automotriz, construida con Express y Sequelize bajo el patrón MVC, con integración de clientes externos mediante webhooks.',
-        en: 'From Sep 2021 to Mar 2024 I built a <strong>contact-lead API</strong> for vehicle purchases at an automotive company, using Express and Sequelize with the MVC pattern, plus external client integration through webhooks.',
+        es: 'Desarrollé una <strong>API de leads</strong> para la compra de vehículos (Express, Sequelize, MVC y webhooks) y soluciones en tiempo real con Socket.IO y caché Redis.',
+        en: 'Built a <strong>contact-lead API</strong> for vehicle purchases (Express, Sequelize, MVC and webhooks) plus real-time solutions with Socket.IO and Redis caching.',
       },
       {
-        es: 'Implementé soluciones en tiempo real con Socket.IO y caché con Redis, e integré despliegues sobre AWS, Azure y Laravel Forge.',
-        en: 'Implemented real-time solutions with Socket.IO and caching with Redis, and integrated deployments on AWS, Azure and Laravel Forge.',
-      },
-      {
-        es: 'Incorporé agentes de IA en el flujo de desarrollo para acelerar entregas y mejorar la calidad del código.',
-        en: 'Introduced AI agents into the development workflow to speed up delivery and improve code quality.',
+        es: 'Integré despliegues en AWS, Azure y Laravel Forge, e incorporé agentes de IA al flujo de desarrollo para acelerar entregas.',
+        en: 'Integrated deployments on AWS, Azure and Laravel Forge, and introduced AI agents into the development workflow to speed up delivery.',
       },
     ],
     stack: ['Laravel', 'Node.js', 'Express', 'Sequelize', 'Vue', 'Quasar', 'PostgreSQL', 'MongoDB', 'Redis', 'Socket.IO', 'AWS', 'Azure', 'Docker'],
@@ -216,6 +236,12 @@ export const experience: Experience[] = [
     org: 'SMARTCODE-KEIRON',
     location: { es: 'Chile', en: 'Chile' },
     period: { es: '2019 — 2020', en: '2019 — 2020' },
+    startDate: '2019',
+    endDate: '2020',
+    companyContext: {
+      es: 'Software para el sector público chileno',
+      en: 'Software for the Chilean public sector',
+    },
     summary: {
       es: 'Desarrollo de sistemas para los sectores de salud, emergencias y turismo, en su mayoría para el sector público chileno.',
       en: 'Built systems for the healthcare, emergency and tourism sectors, mostly for the Chilean public sector.',
@@ -237,47 +263,17 @@ export const experience: Experience[] = [
     stack: ['Express', 'Sequelize', 'Laravel', 'React', 'MySQL', 'PostgreSQL', 'Oracle'],
   },
   {
-    id: 'faysor',
-    role: { es: 'Fundador, desarrollo de productos', en: 'Founder, Product Development' },
-    org: 'FaySor',
-    orgUrl: 'https://faysor.com',
-    location: { es: 'Maturín, Venezuela', en: 'Maturín, Venezuela' },
-    period: { es: 'ene 2020 — presente', en: 'Jan 2020 — Present' },
-    current: true,
-    summary: {
-      es: 'Marca y estudio personal desde el que diseño, desarrollo y mantengo productos web, integraciones, sitios para clientes, automatizaciones y soluciones de IA.',
-      en: 'My personal brand and studio, where I design, build and maintain web products, integrations, client websites, automation and AI solutions.',
-    },
-    highlights: [
-      {
-        es: 'Entre sep y oct 2024 realicé la <strong>integración con Walmart</strong> en el backoffice de gestión y control de productos de BL Trading, que inicialmente integraba Mercado Libre.',
-        en: 'Between Sep and Oct 2024 I built the <strong>Walmart integration</strong> into BL Trading\u2019s product management and control backoffice, which initially integrated Mercado Libre.',
-      },
-      {
-        es: 'En sep 2023 desarrollé un <strong>chat de IA para un evento presencial en Chile</strong>, integrando OpenAI para las respuestas, reconocimiento de voz con Whisper y síntesis de voz con ElevenLabs.',
-        en: 'In Sep 2023 I built an <strong>AI chat for an in-person event in Chile</strong>, integrating OpenAI for responses, speech recognition with Whisper and voice synthesis with ElevenLabs.',
-      },
-      {
-        es: 'Diseñé y desarrollé el <strong>Blog FaySor</strong> y el sitio de creaciones propias, con enfoque en rendimiento y SEO.',
-        en: 'Designed and built the <strong>FaySor Blog</strong> and the personal creations site, focused on performance and SEO.',
-      },
-      {
-        es: 'Creé aplicaciones web y de escritorio para clientes, incluido el sitio de una iglesia local.',
-        en: 'Created web and desktop applications for clients, including a local church website.',
-      },
-      {
-        es: 'Automaticé procesos con scripting y desarrollé bots de monitoreo (por ejemplo, para verificar disponibilidad de servidores).',
-        en: 'Automated processes with scripting and built monitoring bots (for example, to check server availability).',
-      },
-    ],
-    stack: ['PHP', 'JavaScript', 'Python', 'Node.js', 'OpenAI', 'Whisper', 'ElevenLabs', 'HTML', 'CSS', 'Automatización'],
-  },
-  {
     id: 'dtic',
     role: { es: 'Coordinador de Proyectos', en: 'Project Coordinator' },
     org: 'Dirección de Ciencia, Tecnología e Innovación — Estado Monagas',
     location: { es: 'Maturín, Venezuela', en: 'Maturín, Venezuela' },
     period: { es: 'jun 2017 — ago 2021', en: 'Jun 2017 — Aug 2021' },
+    startDate: '2017-06',
+    endDate: '2021-08',
+    companyContext: {
+      es: 'Sector público · Maturín, Venezuela',
+      en: 'Public sector · Maturín, Venezuela',
+    },
     summary: {
       es: 'Coordinación de proyectos tecnológicos para la Gobernación del Estado Monagas, desde el levantamiento de requerimientos hasta la puesta en producción.',
       en: 'Coordinated technology projects for the Monagas State Governor\u2019s Office, from requirements gathering to production.',
@@ -293,6 +289,51 @@ export const experience: Experience[] = [
       },
     ],
     stack: ['PHP', 'Phalcon', 'PostgreSQL', 'jQuery', 'Materialize'],
+  },
+];
+
+/**
+ * Trabajo independiente. Se muestra en un bloque aparte para no mezclarlo
+ * con el timeline de empleo y evitar lecturas de solapamiento laboral.
+ */
+export const independentExperience: Experience[] = [
+  {
+    id: 'faysor',
+    role: { es: 'Fundador, desarrollo de productos', en: 'Founder, Product Development' },
+    org: 'FaySor',
+    orgUrl: 'https://faysor.com',
+    location: { es: 'Maturín, Venezuela', en: 'Maturín, Venezuela' },
+    period: { es: 'ene 2020 — presente', en: 'Jan 2020 — Present' },
+    startDate: '2020-01',
+    current: true,
+    employmentType: { es: 'Independiente', en: 'Independent' },
+    companyContext: {
+      es: 'Productos, integraciones y automatización',
+      en: 'Products, integrations and automation',
+    },
+    summary: {
+      es: 'Marca y estudio personal desde el que diseño, desarrollo y mantengo productos web, integraciones, sitios para clientes, automatizaciones y soluciones de IA.',
+      en: 'My personal brand and studio, where I design, build and maintain web products, integrations, client websites, automation and AI solutions.',
+    },
+    highlights: [
+      {
+        es: 'Integré <strong>Walmart</strong> en el backoffice de gestión y control de productos de BL Trading, que ya operaba con Mercado Libre (sep–oct 2024).',
+        en: 'Integrated <strong>Walmart</strong> into BL Trading\u2019s product management and control backoffice, which already ran on Mercado Libre (Sep–Oct 2024).',
+      },
+      {
+        es: 'Desarrollé un <strong>chat de IA para un evento presencial en Chile</strong> con OpenAI, Whisper y ElevenLabs (sep 2023).',
+        en: 'Built an <strong>AI chat for an in-person event in Chile</strong> with OpenAI, Whisper and ElevenLabs (Sep 2023).',
+      },
+      {
+        es: 'Diseñé y desarrollé el <strong>Blog FaySor</strong> y el sitio de creaciones propias, con enfoque en rendimiento y SEO.',
+        en: 'Designed and built the <strong>FaySor Blog</strong> and the personal creations site, focused on performance and SEO.',
+      },
+      {
+        es: 'Creé aplicaciones web y de escritorio para clientes y automaticé procesos con bots de monitoreo.',
+        en: 'Created web and desktop applications for clients and automated processes with monitoring bots.',
+      },
+    ],
+    stack: ['PHP', 'JavaScript', 'Python', 'Node.js', 'OpenAI', 'Whisper', 'ElevenLabs', 'HTML', 'CSS', 'Automatización'],
   },
 ];
 
@@ -638,4 +679,24 @@ export const knowsAbout: string[] = [
 /** Helper tipado para leer un texto i18n con seguridad. */
 export function pick(text: I18nText, lang: Lang): string {
   return text[lang] ?? text.es;
+}
+
+/** Convierte YYYY o YYYY-MM en un entero comparable (YYYYMM). */
+function monthKey(value: string, fallbackMonth: number): number {
+  const [year, month] = value.split('-');
+  return Number(year) * 100 + Number(month ?? fallbackMonth);
+}
+
+/**
+ * Ordena la experiencia de más reciente a más antigua, dejando primero
+ * el rol vigente. Así el timeline no depende del orden manual del array.
+ */
+export function sortExperience(items: Experience[]): Experience[] {
+  return [...items].sort((a, b) => {
+    if (!!a.current !== !!b.current) return a.current ? -1 : 1;
+    const aEnd = a.endDate ? monthKey(a.endDate, 12) : Number.MAX_SAFE_INTEGER;
+    const bEnd = b.endDate ? monthKey(b.endDate, 12) : Number.MAX_SAFE_INTEGER;
+    if (aEnd !== bEnd) return bEnd - aEnd;
+    return monthKey(b.startDate, 1) - monthKey(a.startDate, 1);
+  });
 }

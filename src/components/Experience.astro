@@ -1,7 +1,7 @@
 ---
 import { type Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
-import { experience } from '../data/cv';
+import { experience, independentExperience, sortExperience } from '../data/cv';
 import Section from './Section.astro';
 import ExperienceItem from './ExperienceItem.astro';
 
@@ -11,6 +11,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const jobs = sortExperience(experience);
+const independent = sortExperience(independentExperience);
 ---
 
 <Section
@@ -19,7 +21,18 @@ const t = useTranslations(lang);
   lead={t('experience.lead')}
   muted
 >
+  <h3 class="visually-hidden">{t('experience.employmentTitle')}</h3>
   <ol class="timeline" role="list">
-    {experience.map((item) => <ExperienceItem item={item} lang={lang} />)}
+    {jobs.map((item) => <ExperienceItem item={item} lang={lang} />)}
   </ol>
+
+  {independent.length > 0 && (
+    <div class="timeline-group">
+      <h3 class="timeline-group__title">{t('experience.independentTitle')}</h3>
+      <p class="timeline-group__lead">{t('experience.independentLead')}</p>
+      <ol class="timeline" role="list">
+        {independent.map((item) => <ExperienceItem item={item} lang={lang} />)}
+      </ol>
+    </div>
+  )}
 </Section>

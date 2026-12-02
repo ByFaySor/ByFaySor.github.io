@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { htmlLang, type Lang } from '../i18n/ui';
-import { profile, knowsAbout, socials, experience, education } from '../data/cv';
+import { profile, knowsAbout, socials, experience, independentExperience, education } from '../data/cv';
 
 interface Props {
   lang: Lang;
@@ -55,7 +55,7 @@ const personSchema = {
   knowsAbout,
   knowsLanguage: ['es-VE', 'en-US'],
   sameAs: socials.map((s) => s.url),
-  hasOccupation: experience.map((e) => ({
+  hasOccupation: [...experience, ...independentExperience].map((e) => ({
     '@type': 'Occupation',
     name: e.role[lang] ?? e.role.es,
     occupationLocation: { '@type': 'Place', name: e.location[lang] ?? e.location.es },

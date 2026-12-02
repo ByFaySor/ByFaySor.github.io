@@ -58,7 +58,12 @@ export const ui = {
     'experience.current': 'Actual',
     'experience.title': 'Experiencia profesional',
     'experience.lead':
-      'Más de nueve años creando software para empresas de salud, emergencias, gobierno, turismo, eventos, comercio mayorista, logística y transporte, automotriz y retail, en Venezuela, Chile y proyectos con operación en Estados Unidos.',
+      'Más de nueve años creando software para empresas de salud, emergencias, gobierno, turismo, eventos, comercio mayorista, logística y transporte, automotriz y retail, en Venezuela, Chile y proyectos con operación en Estados Unidos. Los roles marcados «En paralelo» se compaginaron con otro empleo.',
+    'experience.employmentTitle': 'Experiencia laboral',
+    'experience.independentTitle': 'Estudio independiente',
+    'experience.independentLead':
+      'Proyectos propios y colaboraciones selectas, fuera del timeline de empleo.',
+    'experience.parallel': 'En paralelo',
     'projects.eyebrow': 'Trabajo',
     'projects.title': 'Proyectos destacados',
     'projects.lead':
@@ -128,7 +133,12 @@ export const ui = {
     'experience.current': 'Current',
     'experience.title': 'Professional experience',
     'experience.lead':
-      'More than nine years building software for healthcare, emergency response, government, tourism, events, wholesale commerce, logistics and transport, automotive and retail companies across Venezuela, Chile and projects operating in the United States.',
+      'More than nine years building software for healthcare, emergency response, government, tourism, events, wholesale commerce, logistics and transport, automotive and retail companies across Venezuela, Chile and projects operating in the United States. Roles marked “In parallel” were held alongside another job.',
+    'experience.employmentTitle': 'Employment',
+    'experience.independentTitle': 'Independent studio',
+    'experience.independentLead':
+      'Personal projects and select collaborations, outside the employment timeline.',
+    'experience.parallel': 'In parallel',
     'projects.eyebrow': 'Work',
     'projects.title': 'Featured projects',
     'projects.lead':

@@ -828,6 +828,57 @@ button {
   border-radius: 50%;
   background: var(--brand);
 }
+.tl-context {
+  margin: -4px 0 8px;
+  color: var(--ink-3);
+  font-size: 0.84rem;
+}
+.tl-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.tl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+.tl-badge--parallel {
+  border-color: color-mix(in srgb, var(--signal) 45%, var(--line));
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  color: var(--signal-text);
+}
+.tl-note {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.84rem;
+}
+.timeline-group {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.timeline-group__title {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+.timeline-group__lead {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
 
 .tech {
   display: flex;
@@ -1660,10 +1711,19 @@ html.is-lightbox-open {
   .tl-org,
   .tl-loc,
   .tl-desc,
+  .tl-context,
+  .tl-badge,
+  .tl-note,
+  .timeline-group__title,
+  .timeline-group__lead,
   .project__meta,
   .project__title,
   .project__desc {
     break-after: avoid;
+  }
+  .timeline-group {
+    margin-top: 12pt;
+    padding-top: 10pt;
   }
   .tl-desc,
   .project__desc,
